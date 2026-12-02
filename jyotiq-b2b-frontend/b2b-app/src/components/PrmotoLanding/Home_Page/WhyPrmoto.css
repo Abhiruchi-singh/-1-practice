@@ -1,0 +1,1284 @@
+/* ===================== WHY PRMOTO PAGE ===================== */
+.WhyPrmoto {
+  background: #ffffff;
+  min-height: 100vh;
+}
+
+/* ── Hero Section ── */
+.WhyPrmoto-hero {
+  padding: 4rem 0 3rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+  position: relative;
+  overflow: hidden;
+  color: #0f172a;
+}
+
+.WhyPrmoto-hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.12) 0%, transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(0, 118, 192, 0.10) 0%, transparent 55%);
+  z-index: 0;
+}
+
+.WhyPrmoto-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.WhyPrmoto-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #0076c0;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 50px;
+  margin-bottom: 1.5rem;
+}
+
+.WhyPrmoto-hero-title {
+  font-size: 2.75rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+}
+
+.WhyPrmoto-gradient-text {
+  background: linear-gradient(135deg, #0076c0 0%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.WhyPrmoto-hero-subtitle {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #475569;
+  max-width: 600px;
+  margin-bottom: 2rem;
+}
+
+.WhyPrmoto-hero-stats {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.WhyPrmoto-hero-stat {
+  text-align: center;
+}
+
+.WhyPrmoto-hero-stat-icon {
+  font-size: 1.5rem;
+  color: #0076c0;
+  margin-bottom: 0.4rem;
+}
+
+.WhyPrmoto-hero-stat-value {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.WhyPrmoto-hero-stat-label {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* Hero Visual Grid Cards */
+.WhyPrmoto-grid-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 1.5rem;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 24px;
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: WhyPrmoto-cardEntry 0.6s ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.WhyPrmoto-grid-card:hover {
+  transform: translateY(-8px);
+  background: #ffffff;
+  border-color: #6366f1;
+  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.12);
+}
+
+.WhyPrmoto-grid-card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #6366f1 0%, #0076c0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 1.75rem;
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.WhyPrmoto-grid-card:hover .WhyPrmoto-grid-card-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+@keyframes WhyPrmoto-cardEntry {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.WhyPrmoto-grid-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.WhyPrmoto-grid-card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.WhyPrmoto-grid-card:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+
+/* ── Section Headers ── */
+.WhyPrmoto-section-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.WhyPrmoto-section-label {
+  display: inline-block;
+  padding: 0.4rem 0.875rem;
+  background: rgba(99, 102, 241, 0.1);
+  color: #6366f1;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+}
+
+.WhyPrmoto-section-title {
+  font-size: 1.875rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+.WhyPrmoto-section-subtitle {
+  font-size: 0.925rem;
+  color: #64748b;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ── Benefits Section ── */
+.WhyPrmoto-benefits {
+  padding: 4rem 0;
+  background: #f8f9ff;
+}
+
+.WhyPrmoto-benefit-card {
+  background: #ffffff;
+  padding: 1.75rem 1.5rem;
+  border-radius: 18px;
+  text-align: center;
+  transition: all 0.3s ease;
+  height: 100%;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.WhyPrmoto-benefit-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+}
+
+.WhyPrmoto-benefit-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1.125rem;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 1.5rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.WhyPrmoto-benefit-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+}
+
+.WhyPrmoto-benefit-desc {
+  font-size: 0.825rem;
+  color: #64748b;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ── Problems Section (Light Premium V3) ── */
+.WhyPrmoto-problems-v3 {
+  padding: 5rem 0;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.WhyPrmoto-problems-v3-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.WhyPrmoto-problems-v3-bg::before {
+  content: "";
+  position: absolute;
+  top: 10%;
+  left: -5%;
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.05) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.WhyPrmoto-problems-v3-bg::after {
+  content: "";
+  position: absolute;
+  bottom: 10%;
+  right: -5%;
+  width: 40vw;
+  height: 40vw;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.05) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.WhyPrmoto-problems-grid-v2 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.WhyPrmoto-problem-card-v3 {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 24px;
+  padding: 2.25rem 2rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+}
+
+.WhyPrmoto-problem-card-v3:hover {
+  transform: translateY(-8px);
+  border-color: rgba(99, 102, 241, 0.3);
+  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.08), 0 0 20px rgba(99, 102, 241, 0.05);
+}
+
+.WhyPrmoto-problem-card-v3::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #6366f1, #0076c0);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.WhyPrmoto-problem-card-v3:hover::before {
+  opacity: 1;
+}
+
+.WhyPrmoto-v3-icon-wrap {
+  position: absolute;
+  right: 1.5rem;
+  top: 1.5rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6366f1;
+  font-size: 1.25rem;
+  transition: all 0.3s ease;
+}
+
+.WhyPrmoto-problem-card-v3:hover .WhyPrmoto-v3-icon-wrap {
+  transform: scale(1.1) rotate(5deg);
+  background: linear-gradient(135deg, #6366f1 0%, #0076c0 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 8px 16px rgba(99, 102, 241, 0.25);
+}
+
+.WhyPrmoto-v3-problem {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px dashed rgba(203, 213, 225, 0.8);
+  margin-top: 1rem;
+}
+
+.WhyPrmoto-v3-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.875rem;
+}
+
+.WhyPrmoto-v3-label.problem {
+  color: #ef4444;
+}
+
+.WhyPrmoto-v3-label.solution {
+  color: #10B981;
+}
+
+.WhyPrmoto-v3-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+  font-weight: 500;
+}
+
+.WhyPrmoto-v3-text.solution {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* ── Comparison Section ── */
+.WhyPrmoto-comparison {
+  padding: 4rem 0;
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8ecff 100%);
+}
+
+.WhyPrmoto-comparison-tabs {
+  display: none;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.WhyPrmoto-comparison-tab {
+  padding: 0.875rem 1.75rem;
+  background: #ffffff;
+  border: 2px solid rgba(99, 102, 241, 0.2);
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-right: 2rem;
+}
+
+.WhyPrmoto-comparison-tab.active {
+  background: linear-gradient(135deg, #6366f1 0%, #0076c0 100%);
+  border-color: #6366f1;
+  color: #ffffff;
+}
+
+.WhyPrmoto-comparison-table {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.WhyPrmoto-comparison-column {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+  position: relative;
+  height: 100%;
+}
+
+.WhyPrmoto-comparison-column.featured {
+  box-shadow: 0 16px 48px rgba(99, 102, 241, 0.18);
+  border: 3px solid #6366f1;
+}
+
+.WhyPrmoto-comparison-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.4rem 1.25rem;
+  background: linear-gradient(135deg, #6366f1 0%, #0076c0 100%);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  border-radius: 50px;
+}
+
+.WhyPrmoto-comparison-column-title {
+  font-size: 1.125rem;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(99, 102, 241, 0.1);
+}
+
+.WhyPrmoto-comparison-column-title.prmoto {
+  color: #6366f1;
+}
+
+.WhyPrmoto-comparison-column-title.traditional {
+  color: #64748b;
+}
+
+.WhyPrmoto-comparison-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.875rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 10px;
+  background: #f8f9ff;
+}
+
+.WhyPrmoto-comparison-row.prmoto {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(0, 204, 221, 0.05) 100%);
+}
+
+.WhyPrmoto-comparison-feature {
+  font-size: 0.825rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.WhyPrmoto-comparison-value {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.WhyPrmoto-comparison-icon {
+  font-size: 1.125rem;
+}
+
+.WhyPrmoto-comparison-icon.positive {
+  color: #10B981;
+}
+
+.WhyPrmoto-comparison-icon.negative {
+  color: #ef4444;
+}
+
+/* ── Advantages Section ── */
+.WhyPrmoto-advantages {
+  padding: 4rem 0;
+  background: #ffffff;
+}
+
+.WhyPrmoto-advantage-card {
+  background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+  padding: 1.75rem 1.5rem;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+  height: 100%;
+  border: 2px solid transparent;
+}
+
+.WhyPrmoto-advantage-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+  border-color: #6366f1;
+}
+
+.WhyPrmoto-advantage-icon {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 1.125rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #6366f1 0%, #0076c0 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.25);
+}
+
+.WhyPrmoto-advantage-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+}
+
+.WhyPrmoto-advantage-desc {
+  font-size: 0.8rem;
+  color: #64748b;
+  line-height: 1.55;
+  margin-bottom: 1.125rem;
+}
+
+.WhyPrmoto-advantage-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.WhyPrmoto-advantage-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  font-size: 0.8rem;
+  color: #475569;
+  border-bottom: 1px solid rgba(99, 102, 241, 0.08);
+}
+
+.WhyPrmoto-advantage-features li:last-child {
+  border-bottom: none;
+}
+
+.WhyPrmoto-advantage-features svg {
+  color: #10B981;
+  font-size: 1rem;
+  min-width: 16px;
+}
+
+/* ── Success Stories Section (Redesigned V2 - Case Study Style) ── */
+.WhyPrmoto-success-stories {
+  padding: 5rem 0;
+  background: #f8fafc; /* very light cool gray to make white cards pop */
+  position: relative;
+}
+
+.WhyPrmoto-story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.WhyPrmoto-story-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 40px -10px rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(226, 232, 240, 0.6);
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.WhyPrmoto-story-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px -10px rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.WhyPrmoto-story-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 1.5rem;
+}
+
+.WhyPrmoto-story-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.WhyPrmoto-story-avatar {
+  width: 54px;
+  height: 54px;
+  background: #f1f5f9;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  border: 1px solid #e2e8f0;
+}
+
+.WhyPrmoto-story-user h4 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.WhyPrmoto-story-user span {
+  display: block;
+  font-size: 0.75rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.WhyPrmoto-story-metric {
+  background: rgba(16, 185, 129, 0.08);
+  color: #059669;
+  padding: 0.85rem 1.15rem;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 55%;
+  line-height: 1.4;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.WhyPrmoto-story-metric .metric-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.WhyPrmoto-story-content {
+  position: relative;
+  padding-left: 1.5rem;
+  border-left: 2px solid #e2e8f0;
+  margin-left: 1rem;
+}
+
+.WhyPrmoto-story-chunk {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.WhyPrmoto-story-chunk:last-child {
+  margin-bottom: 0;
+}
+
+.WhyPrmoto-story-chunk::before {
+  content: '';
+  position: absolute;
+  left: -1.5rem;
+  top: 0.35rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transform: translateX(-56%);
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 1px #e2e8f0;
+}
+
+.WhyPrmoto-story-chunk.after::before {
+  background: #6366f1;
+  box-shadow: 0 0 0 1px #6366f1, 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.WhyPrmoto-story-chunk h5 {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+}
+
+.WhyPrmoto-story-chunk.after h5 {
+  color: #6366f1;
+}
+
+.WhyPrmoto-story-chunk p {
+  font-size: 0.95rem;
+  color: #334155;
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ── CTA Section ── */
+.WhyPrmoto-cta {
+  padding: 4rem 0;
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8ecff 100%);
+}
+
+.WhyPrmoto-cta-card {
+  background: linear-gradient(135deg, #6366f1 0%, #0076c0 100%);
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(99, 102, 241, 0.28);
+}
+
+.WhyPrmoto-cta-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.WhyPrmoto-cta-content {
+  position: relative;
+  z-index: 2;
+}
+
+.WhyPrmoto-cta-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1.5rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.875rem;
+}
+
+.WhyPrmoto-cta-title {
+  font-size: 1.875rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+.WhyPrmoto-cta-subtitle {
+  font-size: 0.925rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 620px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+}
+
+.WhyPrmoto-cta-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.875rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.WhyPrmoto-cta-btn-primary {
+  padding: 0.875rem 2rem;
+  background: #ffffff;
+  color: #6366f1;
+  border: none;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.875rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  transition: all 0.25s ease;
+}
+
+.WhyPrmoto-cta-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.WhyPrmoto-cta-btn-secondary {
+  padding: 0.875rem 2rem;
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.WhyPrmoto-cta-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.WhyPrmoto-cta-features {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.WhyPrmoto-cta-feature {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.825rem;
+  font-weight: 600;
+}
+
+.WhyPrmoto-cta-feature svg {
+  font-size: 1rem;
+}
+
+/* ===================== RESPONSIVE ===================== */
+
+@media (max-width: 1199.98px) {
+  .WhyPrmoto-hero-title {
+    font-size: 2.25rem;
+  }
+
+  .WhyPrmoto-section-title {
+    font-size: 1.625rem;
+  }
+
+
+
+  .WhyPrmoto-hero-visual {
+    height: 450px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .WhyPrmoto-hero {
+    padding: 3.5rem 0 2.5rem;
+  }
+
+  .WhyPrmoto-hero-title {
+    font-size: 2rem;
+  }
+
+  .WhyPrmoto-hero-visual {
+    margin-top: 3rem;
+    height: 400px;
+  }
+
+  .WhyPrmoto-hero-stats {
+    gap: 2rem;
+    justify-content: space-around;
+  }
+
+  .WhyPrmoto-problems-v3 {
+    padding: 3rem 0;
+  }
+
+  .WhyPrmoto-problems-grid-v2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .WhyPrmoto-comparison-column {
+    margin-bottom: 2rem;
+  }
+
+  .WhyPrmoto-comparison-column.featured {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .WhyPrmoto-hero {
+    padding: 3rem 0 2rem;
+  }
+
+  .WhyPrmoto-hero-title {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .WhyPrmoto-badge {
+    font-size: 0.7rem;
+    padding: 0.5rem 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .WhyPrmoto-hero-subtitle {
+    font-size: 0.9375rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .WhyPrmoto-hero-stats {
+    flex-direction: row;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+
+  .WhyPrmoto-hero-stat {
+    min-width: 110px;
+  }
+
+  .WhyPrmoto-hero-stat-value {
+    font-size: 1.75rem;
+  }
+
+  .WhyPrmoto-hero-visual {
+    height: 350px;
+    margin-top: 2rem;
+  }
+
+  .WhyPrmoto-hero-card {
+    padding: 0.875rem 1.25rem;
+    gap: 0.625rem;
+    font-size: 0.8125rem;
+  }
+
+  .WhyPrmoto-hero-card svg {
+    font-size: 1.375rem;
+  }
+
+  .WhyPrmoto-section-title {
+    font-size: 1.375rem;
+  }
+
+  .WhyPrmoto-section-subtitle {
+    font-size: 0.875rem;
+    padding: 0 0.5rem;
+  }
+
+  .WhyPrmoto-section-label {
+    font-size: 0.65rem;
+  }
+
+  .WhyPrmoto-benefits,
+  .WhyPrmoto-problems-v3,
+  .WhyPrmoto-comparison,
+  .WhyPrmoto-advantages,
+  .WhyPrmoto-success-stories,
+  .WhyPrmoto-cta {
+    padding: 2.5rem 0;
+  }
+
+  .WhyPrmoto-section-header {
+    margin-bottom: 1.75rem;
+  }
+
+  .WhyPrmoto-benefit-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .WhyPrmoto-benefit-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 1.375rem;
+  }
+
+  .WhyPrmoto-benefit-title {
+    font-size: 1rem;
+  }
+
+  .WhyPrmoto-problems-grid-v2 {
+    grid-template-columns: 1fr;
+  }
+  
+  .WhyPrmoto-problem-card-v3 {
+    padding: 1.5rem;
+  }
+
+  .WhyPrmoto-comparison-column {
+    padding: 1.25rem;
+  }
+
+  .WhyPrmoto-comparison-column-title {
+    font-size: 1rem;
+    margin-bottom: 1.125rem;
+    padding-bottom: 0.875rem;
+  }
+
+  .WhyPrmoto-comparison-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: 0.875rem;
+  }
+
+  .WhyPrmoto-advantage-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .WhyPrmoto-advantage-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.375rem;
+  }
+
+  .WhyPrmoto-advantage-title {
+    font-size: 0.975rem;
+  }
+
+  .WhyPrmoto-story-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .WhyPrmoto-story-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .WhyPrmoto-story-metric {
+    max-width: 100%;
+    align-self: flex-start;
+  }
+
+  .WhyPrmoto-story-avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 1.5rem;
+  }
+
+  .WhyPrmoto-cta-card {
+    padding: 2.25rem 1.5rem;
+    border-radius: 20px;
+  }
+
+  .WhyPrmoto-cta-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 1.625rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .WhyPrmoto-cta-title {
+    font-size: 1.5rem;
+  }
+
+  .WhyPrmoto-cta-subtitle {
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .WhyPrmoto-cta-actions {
+    flex-direction: column;
+  }
+
+  .WhyPrmoto-cta-btn-primary,
+  .WhyPrmoto-cta-btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .WhyPrmoto-cta-features {
+    gap: 0.875rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .WhyPrmoto-hero {
+    padding: 2.5rem 0 1.75rem;
+  }
+
+  .WhyPrmoto-hero-title {
+    font-size: 1.5rem;
+  }
+
+  .WhyPrmoto-hero-subtitle {
+    font-size: 0.875rem;
+  }
+
+  .WhyPrmoto-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .WhyPrmoto-hero-stat {
+    width: 100%;
+  }
+
+  .WhyPrmoto-hero-stat-value {
+    font-size: 1.25rem;
+  }
+
+  .WhyPrmoto-hero-stat-label {
+    font-size: 0.8rem;
+  }
+
+  .WhyPrmoto-hero-visual {
+    height: 300px;
+  }
+
+  .WhyPrmoto-problem-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .WhyPrmoto-section-title {
+    font-size: 1.25rem;
+  }
+
+  .WhyPrmoto-hero-card {
+    font-size: 0.75rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .WhyPrmoto-hero-card svg {
+    font-size: 1.125rem;
+  }
+
+  .WhyPrmoto-hero-card-1 {
+    left: 5%;
+  }
+
+  .WhyPrmoto-hero-card-2 {
+    right: 0%;
+  }
+
+  .WhyPrmoto-hero-card-3 {
+    left: 0%;
+  }
+
+  .WhyPrmoto-hero-card-4 {
+    right: 5%;
+  }
+
+  .WhyPrmoto-section-title {
+    font-size: 1.25rem;
+  }
+
+  .WhyPrmoto-benefit-card {
+    padding: 1.375rem 1.125rem;
+  }
+
+  .WhyPrmoto-benefit-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 1.25rem;
+  }
+
+  .WhyPrmoto-problems-grid-v2 {
+    grid-template-columns: 1fr;
+  }
+  
+  .WhyPrmoto-problem-card-v2 {
+    padding: 1.5rem;
+  }
+
+  .WhyPrmoto-comparison-column {
+    padding: 1.125rem;
+  }
+
+  .WhyPrmoto-comparison-badge {
+    font-size: 0.65rem;
+    padding: 0.375rem 0.875rem;
+  }
+
+  .WhyPrmoto-comparison-column-title {
+    font-size: 0.975rem;
+  }
+
+  .WhyPrmoto-advantage-card {
+    padding: 1.375rem 1.125rem;
+  }
+
+  .WhyPrmoto-advantage-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1.125rem;
+  }
+
+  .WhyPrmoto-story-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .WhyPrmoto-story-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 1.25rem;
+  }
+  
+  .WhyPrmoto-story-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .WhyPrmoto-cta-card {
+    padding: 1.75rem 1.125rem;
+  }
+
+  .WhyPrmoto-cta-title {
+    font-size: 1.25rem;
+  }
+
+  .WhyPrmoto-cta-subtitle {
+    font-size: 0.875rem;
+  }
+
+  .WhyPrmoto-cta-features {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .WhyPrmoto-hero-title {
+    font-size: 1.375rem;
+  }
+
+  .WhyPrmoto-section-title {
+    font-size: 1.125rem;
+  }
+
+  .WhyPrmoto-hero-visual {
+    height: 250px;
+  }
+
+  .WhyPrmoto-cta-title {
+    font-size: 1.125rem;
+  }
+}

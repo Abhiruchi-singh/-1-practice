@@ -1,0 +1,98 @@
+/* ===================== TRUST BAR ===================== */
+.TrustBar {
+  background: transparent;
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  padding: 1rem 0 2.5rem 0;
+  margin-top: 2rem;
+  position: relative;
+}
+
+@media (max-width: 1024px) {
+  .TrustBar {
+    padding: 1rem 0 1rem 0;
+    margin-top: 1.5rem;
+  }
+}
+
+.TrustBar-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+.TrustBar-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 1.75rem;
+}
+
+.TrustBar-stats {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.TrustBar-stat {
+  flex: 1;
+  min-width: 160px;
+  text-align: center;
+  padding: 0.5rem 1rem;
+  position: relative;
+}
+
+.TrustBar-stat:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 40px;
+  background: #e2e8f0;
+}
+
+.TrustBar-stat-value {
+  font-size: 2rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #0076c0 0%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+}
+
+.TrustBar-stat-label {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 767.98px) {
+  .TrustBar-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .TrustBar-stat {
+    width: 100%;
+  }
+
+  .TrustBar-stat:not(:last-child)::after {
+    display: none;
+  }
+
+  .TrustBar-stat-value {
+    font-size: 1.5rem;
+  }
+}

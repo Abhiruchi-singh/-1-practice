@@ -1,0 +1,11 @@
+node_modules/
+.env
+coverage/
+.DS_Store
+npm-debug.log*
+docs
+test
+logs/
+
+# Local structure-only DB export from production (no rows); for local testing only
+grovit_prod_structure.sql

@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS outbox_events (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  event_id CHAR(36) NOT NULL,
+  event_name VARCHAR(150) NOT NULL,
+  event_version INT NOT NULL DEFAULT 1,
+  aggregate_type VARCHAR(100) NOT NULL,
+  aggregate_id BIGINT NOT NULL,
+  tenant_id BIGINT NULL,
+  payload_json JSON NOT NULL,
+  headers_json JSON NULL,
+  status ENUM('PENDING','PROCESSING','PROCESSED','FAILED') NOT NULL DEFAULT 'PENDING',
+  retry_count INT NOT NULL DEFAULT 0,
+  available_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  processed_at DATETIME NULL,
+  error_message TEXT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_outbox_event_id (event_id),
+  KEY idx_outbox_status_available (status, available_at)
+);

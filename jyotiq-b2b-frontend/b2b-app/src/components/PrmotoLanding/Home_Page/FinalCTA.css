@@ -1,0 +1,244 @@
+/* ===================== FINAL CTA SECTION ===================== */
+.FinalCTA {
+  padding: 2.5rem 0; /* Reduced from 5rem to tighten gap above */
+  background: transparent;
+  position: relative;
+}
+
+.FinalCTA-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.FinalCTA-card {
+  position: relative;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #1e1b4b 100%);
+  border-radius: 28px;
+  padding: 4rem 2rem;
+  text-align: center;
+  overflow: hidden;
+  box-shadow:
+    0 20px 60px rgba(15, 23, 42, 0.25),
+    0 8px 24px rgba(99, 102, 241, 0.15);
+}
+
+/* Background glow */
+.FinalCTA-bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.FinalCTA-bg-glow--1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, transparent 70%);
+  top: -100px;
+  left: -50px;
+  animation: FinalCTA-glow-drift 18s ease-in-out infinite;
+}
+
+.FinalCTA-bg-glow--2 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(0, 118, 192, 0.25) 0%, transparent 70%);
+  bottom: -80px;
+  right: -50px;
+  animation: FinalCTA-glow-drift 22s ease-in-out infinite reverse;
+}
+
+@keyframes FinalCTA-glow-drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(40px, 30px); }
+}
+
+/* Grid pattern */
+.FinalCTA-grid-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black 30%, transparent 100%);
+}
+
+.FinalCTA-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Badge */
+.FinalCTA-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.875rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+}
+
+.FinalCTA-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+}
+
+.FinalCTA-badge span:last-child {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #e0e7ff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Title */
+.FinalCTA-title {
+  font-size: clamp(1.8rem, 4vw, 2.75rem);
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+  max-width: 640px;
+}
+
+/* Subtitle */
+.FinalCTA-subtitle {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 560px;
+  margin: 0;
+}
+
+/* CTAs */
+.FinalCTA-ctas {
+  display: flex;
+  gap: 0.875rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.FinalCTA-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.75rem;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  border: none;
+}
+
+.FinalCTA-btn--primary {
+  background: linear-gradient(135deg, #6366f1 0%, #0076c0 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+}
+
+.FinalCTA-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(99, 102, 241, 0.6);
+}
+
+.FinalCTA-btn--primary svg {
+  transition: transform 0.3s ease;
+}
+
+.FinalCTA-btn--primary:hover svg {
+  transform: translateX(4px);
+}
+
+.FinalCTA-btn--secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.FinalCTA-btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Benefits */
+.FinalCTA-benefits {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.FinalCTA-benefit {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+}
+
+.FinalCTA-benefit svg {
+  color: #10b981;
+  font-size: 0.875rem;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 767.98px) {
+  .FinalCTA {
+    padding: 3.5rem 0;
+  }
+
+  /* Mobile Performance Optimizations */
+  .FinalCTA-bg-glow--1,
+  .FinalCTA-bg-glow--2 {
+    animation: none !important;
+    filter: blur(20px) !important;
+    opacity: 0.5;
+  }
+
+  .FinalCTA-card {
+    padding: 2.5rem 1.25rem;
+    border-radius: 20px;
+  }
+
+  .FinalCTA-title {
+    font-size: 1.5rem;
+  }
+
+  .FinalCTA-subtitle {
+    font-size: 0.9375rem;
+  }
+
+  .FinalCTA-ctas {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .FinalCTA-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .FinalCTA-benefits {
+    gap: 0.75rem;
+  }
+}

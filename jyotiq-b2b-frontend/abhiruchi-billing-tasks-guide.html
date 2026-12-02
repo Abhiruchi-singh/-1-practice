@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhiruchi — Payments/Billing Tasks Guide</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:#f1f5f9;color:#1e293b}
+  .layout{display:flex;min-height:100vh}
+  nav{width:240px;background:#0f172a;color:#cbd5e1;padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}
+  nav h1{color:#fff;font-size:15px;margin-bottom:4px}
+  nav .sub{font-size:11px;color:#64748b;margin-bottom:16px}
+  nav a{display:block;color:#94a3b8;text-decoration:none;font-size:12px;padding:6px 8px;border-radius:6px;margin-bottom:2px}
+  nav a:hover{background:#1e293b;color:#fff}
+  nav .grp{color:#475569;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin:14px 0 6px}
+  main{flex:1;padding:28px;max-width:1150px}
+  .intro{background:#fff;border-radius:10px;padding:18px 20px;margin-bottom:22px;border-left:4px solid #2563eb;font-size:14px;line-height:1.7}
+  .cat-title{font-size:20px;font-weight:700;margin:30px 0 4px;color:#0f172a}
+  .cat-sub{font-size:13px;color:#64748b;margin-bottom:14px}
+  .task{background:#fff;border-radius:12px;margin-bottom:20px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .thead{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
+  .tnum{background:#0f172a;color:#fff;border-radius:6px;padding:3px 9px;font-size:12px;font-weight:700}
+  .tname{font-size:15px;font-weight:600}
+  .chip{border-radius:10px;padding:2px 9px;font-size:10px;font-weight:700;text-transform:uppercase}
+  .c-done{background:#dcfce7;color:#166534}.c-prog{background:#fef3c7;color:#92400e}.c-pend{background:#e2e8f0;color:#475569}.c-dep{background:#fee2e2;color:#991b1b}
+  .c-fe{background:#dbeafe;color:#1d4ed8}.c-be{background:#f3e8ff;color:#7e22ce}
+  .dep{font-size:11px;color:#991b1b;background:#fee2e2;border-radius:6px;padding:3px 8px}
+  .hrs{font-size:11px;color:#475569;background:#e2e8f0;border-radius:6px;padding:3px 8px}
+  .tbody{display:grid;grid-template-columns:1.1fr 1fr;gap:0}
+  @media(max-width:900px){.tbody{grid-template-columns:1fr}nav{display:none}}
+  .explain{padding:16px 18px;font-size:13px;line-height:1.75;border-right:1px solid #e2e8f0}
+  .explain h4{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#2563eb;margin:10px 0 4px}
+  .explain h4:first-child{margin-top:0}
+  .explain ul{margin-left:18px}
+  .explain code{font-family:Consolas,monospace;font-size:11.5px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:4px;padding:0 4px;color:#7e22ce}
+  .mockwrap{padding:16px 18px;background:#f8fafc}
+  .mockwrap h4{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#64748b;margin-bottom:8px}
+  .mock{background:#fff;border:1.5px dashed #94a3b8;border-radius:8px;padding:12px;font-size:12px}
+  .r{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .r:last-child{margin-bottom:0}
+  .box{background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:7px 10px}
+  .box.g{background:#f1f5f9}
+  .btn{background:#2563eb;color:#fff;border-radius:5px;padding:4px 10px;display:inline-block;font-size:11px;font-weight:600}
+  .btn.red{background:#dc2626}.btn.grn{background:#16a34a}
+  .btn.gho{background:#fff;border:1px solid #94a3b8;color:#334155;font-weight:500}
+  .bd{border-radius:9px;padding:2px 8px;font-size:10px;font-weight:700;display:inline-block}
+  .b-g{background:#dcfce7;color:#166534}.b-r{background:#fee2e2;color:#991b1b}.b-a{background:#fef3c7;color:#92400e}.b-gr{background:#e2e8f0;color:#475569}.b-b{background:#dbeafe;color:#1d4ed8}.b-p{background:#f3e8ff;color:#7e22ce}
+  .bar{height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden;flex:1}
+  .bar>div{height:100%}
+  .lb{font-size:11px;color:#64748b}
+  .grow{flex:1}
+  .dim{color:#94a3b8}
+  .ctr{text-align:center}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .hl{background:#fef08a;padding:0 2px;border-radius:2px}
+  .code{font-family:Consolas,monospace;font-size:10.5px;background:#0f172a;color:#7dd3fc;border-radius:6px;padding:8px 10px;white-space:pre;line-height:1.5}
+  /* flow diagram helpers */
+  .node{background:#fff;border:1.5px solid #cbd5e1;border-radius:6px;padding:5px 9px;font-size:11px;display:inline-block}
+  .node.bad{border-color:#ef4444;background:#fef2f2;color:#991b1b}
+  .node.good{border-color:#22c55e;background:#f0fdf4;color:#166534}
+  .node.warn{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+  .node.info{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+  .arr{color:#64748b;font-size:12px;margin:2px 0 2px 16px}
+  .arr::before{content:'↓'}
+  .x{color:#dc2626;font-weight:700;margin:0 4px}
+  .ok{color:#16a34a;font-weight:700;margin:0 4px}
+  .tl{display:flex;align-items:center;gap:0;font-size:10.5px;margin:8px 0}
+  .tl .seg{flex:1;border-top:2px solid #cbd5e1;position:relative;padding-top:8px;color:#64748b}
+  .tl .seg::before{content:'';position:absolute;top:-5px;left:0;width:8px;height:8px;border-radius:50%;background:#94a3b8}
+  .tl .seg.red{border-color:#ef4444}.tl .seg.red::before{background:#ef4444}
+  .tl .seg.grn{border-color:#22c55e}.tl .seg.grn::before{background:#22c55e}
+  .tl .seg.amb{border-color:#f59e0b}.tl .seg.amb::before{background:#f59e0b}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <h1>Abhiruchi — Billing Tasks</h1>
+  <div class="sub">Payments / Subscriptions / Invoices<br>18 backend tasks • ~28 hrs • flow diagrams ke saath</div>
+  <div class="grp">Legend</div>
+  <a><span class="chip c-be">BE</span> Backend task (sab backend hain)</a>
+  <a><span class="chip c-dep">dep</span> Kisi aur task par depend</a>
+  <div id="navlinks"></div>
+</nav>
+<main>
+<div class="intro">
+  <b>Yeh guide kya hai:</b> Naye <b>Payments / Billing tracker</b> mein Abhiruchi ko assigned <b>18 tasks</b> hain — sab backend (Node.js + MySQL + Razorpay).
+  Har card mein: <b>(1) Kya problem hai</b> — aaj kya galat chal raha hai, <b>(2) Kya fix karna hai</b> — step by step,
+  aur <b>(3) Flow diagram</b> — right side mein dikhta hai ki fix ke baad flow kaisa hoga.
+  Ye diagrams <i>system flows</i> hain, UI screens nahi (backend kaam hai isliye).
+  <br><br><b>Suggested order:</b> 14 Nov — Task 1 → 4 → 11 &nbsp;•&nbsp; 16 Nov — 13, 16 &nbsp;•&nbsp; 17 Nov — 18, 20 &nbsp;•&nbsp; 18 Nov — 21, 22, 25 &nbsp;•&nbsp; 19 Nov — 26, 28, 30 &nbsp;•&nbsp; 20 Nov — 31, 32, 33 &nbsp;•&nbsp; 21 Nov — 38, 39.
+  <br><b>Doubt wale tasks (20, 21, 28):</b> inpe pehle team se decision lena — Razorpay Subscriptions API vs manual renewals.
+</div>
+<div id="root"></div>
+</main>
+</div>
+
+<script>
+const CATS = [
+ {id:'wh',  name:'A. Webhook Security (Razorpay)'},
+ {id:'pay', name:'B. Payment Lifecycle — Pending Orders'},
+ {id:'sub', name:'C. Subscription Lifecycle — Cancel / Renew / Trial'},
+ {id:'inv', name:'D. Invoice & GST'},
+ {id:'plan',name:'E. Plan Change & Date Math'},
+ {id:'use', name:'F. Usage / Overage / Metering'},
+ {id:'adm', name:'G. Admin Tooling & Code Hygiene'},
+];
+
+const T = [
+// ============ A. WEBHOOK SECURITY ============
+{cat:'wh',num:1,type:'BE',st:'pend',hrs:'2h • 14 Nov',dep:'Env: RAZORPAY_WEBHOOK_SECRET',
+ name:'Webhook Signature Verification',
+ file:'app.js + payment webhook route (payment.webhook.controller / subscriptionService.handleRazorpayWebhook)',
+ kya:`Aaj Razorpay webhook ka <b>signature check commented out</b> hai. Matlab koi bhi insaan internet se hamare webhook URL par fake <code>payment.captured</code> POST kar sakta hai — aur usko <b>free subscription</b> mil jayegi.<br><br>
+ Fix (3 steps):<br>
+ 1. <code>app.js</code> mein razorpay webhook path ke liye <b>raw body capture</b> karo — <code>express.raw()</code> ya <code>req.rawBody = buf</code>. JSON parse hone ke <b>baad</b> hash nahi banega kyunki key order/whitespace badal jata hai.<br>
+ 2. Raw bytes ka <b>HMAC-SHA256</b> banao secret ke saath, aur <code>x-razorpay-signature</code> header se compare karo.<br>
+ 3. Compare <code>crypto.timingSafeEqual()</code> se karo (<code>===</code> nahi — timing attack se bachne ke liye). Mismatch → <b>401 reject</b>.`,
+ kyun:'Abhi webhook endpoint public hai aur unverified — paisa involved hai, to yeh sabse critical security hole hai. Isliye day-1 task hai.',
+ mock:`<div class="mock"><div class="r"><b>Razorpay → hamara server</b></div>
+ <span class="node info">POST /webhook/razorpay<br><span class="lb">body + x-razorpay-signature header</span></span>
+ <div class="arr"></div><span class="node">1. rawBody capture (express.raw) — parse se pehle</span>
+ <div class="arr"></div><span class="node">2. HMAC_SHA256(rawBody, WEBHOOK_SECRET)</span>
+ <div class="arr"></div><span class="node">3. timingSafeEqual(hmac, header)</span>
+ <div class="r" style="margin-top:6px"><span class="node bad">match nahi → 401 reject<br><span class="lb">event process hi nahi hota</span></span>
+ <span class="node good">match → 200 + event dispatch</span></div></div>`},
+
+{cat:'wh',num:4,type:'BE',st:'dep',hrs:'1h • 14 Nov',dep:'Task 1 ke baad',
+ name:'Duplicate Webhook Handlers — Sirf Ek Rakho',
+ file:'payment.webhook.controller.js (DELETE) + subscriptionService.handleRazorpayWebhook (KEEP)',
+ kya:`Code mein <b>2 webhook handlers</b> hain:<br>
+ • <code>payment.webhook.controller.js</code> — dead code, kisi route se connected hi nahi<br>
+ • <code>subscriptionService.handleRazorpayWebhook</code> — live handler<br><br>
+ Dono alag <code>source_type</code> handle karte hain, to behavior divergent hai. Fix: <b>ek route + ek dispatcher</b> banao jo <code>source_type → handler function</code> ka map ho. Dead controller file delete karo.`,
+ kyun:'Duplicate handlers mein fix ek jagah hota hai aur doosri jagah bug reh jata hai — maintenance nightmare.',
+ mock:`<div class="mock"><div class="r"><b>Before (aaj)</b></div>
+ <div class="r"><span class="node bad">webhook → handler A (dead, unrouted)</span></div>
+ <div class="r"><span class="node warn">webhook → handler B (live, different logic)</span></div>
+ <hr style="border:none;border-top:1px dashed #cbd5e1;margin:10px 0">
+ <div class="r"><b>After (fix)</b></div>
+ <span class="node info">POST /webhook → signature verify (Task 1)</span>
+ <div class="arr"></div><span class="node">dispatcher: switch(source_type)</span>
+ <div class="r" style="margin-top:4px"><span class="node">PLAN → finalizePlan</span><span class="node">ADDON → finalizeAddon</span><span class="node">OVERAGE → finalizeBill</span></div>
+ <div class="r"><span class="node bad" style="text-decoration:line-through">payment.webhook.controller.js — deleted</span></div></div>`},
+
+// ============ B. PAYMENT LIFECYCLE ============
+{cat:'pay',num:11,type:'BE',st:'pend',hrs:'1h • 14 Nov',dep:'Scheduler helper (setInterval pattern)',
+ name:'Pending Payment Expiry — Sweeper Job',
+ file:'pending_payments table + new sweeper job (existing scheduler pattern follow karo)',
+ kya:`User checkout pe order banta hai → <code>pending_payments</code> row PENDING. Agar user payment kiye bina chala jaye, to wo row <b>hamesha PENDING rehti hai</b> — kabhi expire nahi hoti.<br>
+ Isse 2 problem: (1) table unlimited badhti jayegi, (2) purana order baad mein <b>stale price</b> par bhi fulfill ho sakta hai.<br><br>
+ Fix: <code>EXPIRED</code> status add karo + ek <b>sweeper job</b> (repo mein jo setInterval/cron pattern hai wahi) jo har N minutes mein <code>created_at &lt; NOW - X hrs AND status=PENDING</code> rows ko EXPIRED mark kare. Finalize path mein check: expired order fulfill nahi hoga.`,
+ kyun:'Abandoned orders ka cleanup na ho to stale orders security + accounting dono ka issue hain.',
+ mock:`<div class="mock"><div class="r"><b>Order lifecycle</b></div>
+ <div class="tl">
+   <div class="seg grn">0h — order created<br><b>PENDING</b></div>
+   <div class="seg grn">user pays → webhook<br><b>PAID + fulfilled</b></div>
+   <div class="seg red">24h+ no payment<br><b>sweeper → EXPIRED</b></div>
+ </div>
+ <div class="code">-- sweeper (har 15 min)
+UPDATE pending_payments
+SET status='EXPIRED'
+WHERE status='PENDING'
+  AND created_at &lt; NOW() - INTERVAL 24 HOUR;</div>
+ <div class="lb" style="margin-top:6px">Finalize path: <span class="x">status=EXPIRED → fulfill reject</span></div></div>`},
+
+{cat:'pay',num:13,type:'BE',st:'dep',hrs:'1h • 16 Nov',dep:'DBA migration window',
+ name:'pending_payments source_type Enum Drift',
+ file:'DB migration + code jo CATALOG_ORDER likhta hai',
+ kya:`Code kahin-kahin <code>source_type='CATALOG_ORDER'</code> likhta hai — par yeh value <b>enum mein exist hi nahi karti</b>. Matlab wo INSERT <b>silently fail</b> hota hai → catalog wale payments kabhi track hi nahi hote.<br><br>
+ Fix (2 options):<br>
+ 1. <b>Migration</b>: enum mein missing values add karo (<code>CATALOG_ORDER</code> aur jo bhi code likhta hai).<br>
+ 2. Ya schema normalize karo: <code>source_type</code> (PLAN/ADDON/OVERAGE/CATALOG) + <code>source_id</code> alag column.<br><br>
+ DBA se migration window lo, aur code saaf kar do — saare jagah ek hi set of source_type values.`,
+ kyun:'Silent INSERT failures sabse khatarnak bug hote hain — koi error nahi dikhta, bas data gayab hota hai.',
+ mock:`<div class="mock"><div class="r"><b>ENUM vs Code (aaj)</b></div>
+ <div class="grid2">
+  <div class="box g"><b>DB enum</b><div class="lb">PLAN ✓<br>ADDON_MODULE ✓<br>ADDON_FEATURE ✓<br>OVERAGE ✓<br><span class="x">CATALOG_ORDER — missing</span></div></div>
+  <div class="box"><b>Code likhta hai</b><div class="lb">PLAN ✓<br>ADDON_MODULE ✓<br>ADDON_FEATURE ✓<br>OVERAGE ✓<br>CATALOG_ORDER → <span class="x">INSERT fails</span></div></div>
+ </div>
+ <div class="lb" style="margin-top:8px">Migration: <code>ALTER TABLE pending_payments MODIFY source_type ENUM(..., 'CATALOG_ORDER')</code></div></div>`},
+
+// ============ C. SUBSCRIPTION LIFECYCLE ============
+{cat:'sub',num:16,type:'BE',st:'dep',hrs:'1h • 16 Nov',dep:'Task 14 (Done ✓ — state machine ready)',
+ name:'Cancel-at-Period-End + Resume',
+ file:'subscriptionService.cancelSubscription + new resume endpoint',
+ kya:`Aaj <code>cancelSubscription</code> call karte hi access <b>turant kat</b> jata hai — bhale customer ne poora mahina pay kiya hai. Yeh unfair hai aur refund/dispute badhata hai.<br><br>
+ Fix:<br>
+ 1. Cancel call pe subscription ko turant CANCELED mat karo — <code>cancel_at_period_end = true</code> flag set karo.<br>
+ 2. Entitlement <code>ends_at</code> tak chalti rahe; expiry job (Task 17, done) us din status flip karega.<br>
+ 3. Naya <code>resume</code> endpoint — flag wapas <code>false</code>, subscription ACTIVE rehti hai.`,
+ kyun:'Industry standard (Stripe/Razorpay sab aise karte hain): cancel = "agle cycle pe mat renew karo", "abhi access kaato" nahi.',
+ mock:`<div class="mock"><div class="r"><b>Paid period: 1 Nov → 30 Nov</b></div>
+ <div class="tl">
+   <div class="seg grn">15 Nov: user clicks Cancel<br><b>cancel_at_period_end=1</b></div>
+   <div class="seg grn">15–30 Nov: <b>access chalti rahe</b><br>status abhi bhi ACTIVE</div>
+   <div class="seg red">30 Nov ends_at<br><b>→ CANCELED/EXPIRED</b></div>
+ </div>
+ <div class="r" style="margin-top:8px"><span class="lb grow">User changes mind on 20 Nov?</span><span class="btn">Resume → flag=0, renewal resumes</span></div>
+ <div class="lb">Before (bug): cancel → same second access gone <span class="x">paid time wasted</span></div></div>`},
+
+{cat:'sub',num:18,type:'BE',st:'dep',hrs:'1h • 17 Nov',dep:'Task 14 (Done ✓)',
+ name:'Duplicate Subscription Guard',
+ file:'buyPlan flow — pre-check before creating subscription',
+ kya:`Abhi <code>buyPlan</code> same tenant par <b>doosra ACTIVE subscription stack</b> kar deta hai — 2 parallel subs, dono charge, quota double count.<br><br>
+ Fix: buyPlan ke shuru mein check — tenant ka <b>existing ACTIVE subscription</b> hai?<br>
+ • <b>Hai</b> → buyPlan mat chalao; <code>changePlan</code> / upgrade flow pe route karo (jo Task 28 proration handle karega).<br>
+ • <b>Nahi</b> → normal buy flow.`,
+ kyun:'Ek tenant = ek active subscription. Baaki sab upgrade/downgrade/cancel paths hain.',
+ mock:`<div class="mock"><div class="r"><b>buyPlan(tenant, plan)</b></div>
+ <div class="arr"></div><span class="node info">existing ACTIVE sub on tenant?</span>
+ <div class="r" style="margin-top:6px">
+  <span class="node bad">HAI → return error<br><span class="lb">"Use changePlan to upgrade"<br>route → proration flow (Task 28)</span></span>
+  <span class="node good">NAHI → create new<br><span class="lb">normal checkout flow</span></span>
+ </div></div>`},
+
+{cat:'sub',num:20,type:'BE',st:'dep',hrs:'2h • 17 Nov',dep:'Task 14 ✓ • DECISION: Razorpay Subscriptions API vs manual-pay',
+ name:'Renewal Scheduler (Cron Job)',
+ file:'new cron/scheduler job + subscriptionService',
+ kya:`DB mein <code>renews_at</code> / <code>ends_at</code> store hai par <b>koi job unhe process nahi karti</b>. Matlab har subscription ek one-time purchase ban gayi hai — na renew hoti hai, na lapse.<br><br>
+ Fix — periodic job (jaise har hour / daily):<br>
+ 1. <code>renews_at &lt;= NOW AND status=ACTIVE</code> wali subs nikalo.<br>
+ 2. Renewal order banao + <b>payment link</b> generate karo + invoice + customer ko notify.<br>
+ 3. Payment success (webhook) → next cycle dates set, ACTIVE.<br>
+ 4. Payment fail / no payment → <b>PAST_DUE</b> (Task 21 ka dunning flow take over karega).<br><br>
+ <b>Pehle decision lo:</b> Razorpay Subscriptions API (auto-debit) use karna hai, ya manual payment-link renewal? — isliye "doubt" tag hai.`,
+ kyun:'Bina renewal job ke "subscription" product exist hi nahi karta — ye billing ka core hai.',
+ mock:`<div class="mock"><div class="r"><b>Cron (har hour)</b></div>
+ <span class="node info">SELECT subs WHERE renews_at &lt;= NOW AND status=ACTIVE</span>
+ <div class="arr"></div><span class="node">renewal order + Razorpay payment link + invoice email</span>
+ <div class="r" style="margin-top:6px">
+  <span class="node good">webhook: payment.captured<br><span class="lb">renews_at += cycle<br>status stays ACTIVE</span></span>
+  <span class="node warn">payment fails / N days<br><span class="lb">status → PAST_DUE<br>→ Task 21 dunning</span></span>
+ </div></div>`},
+
+{cat:'sub',num:21,type:'BE',st:'dep',hrs:'2h • 18 Nov',dep:'Task 20 + email service',
+ name:'Grace Period + Dunning (Payment Reminders)',
+ file:'dunning state in subscriptionService + email templates',
+ kya:`Renewal payment fail ho gaya — to aaj kya hota hai? Ya to customer ko <b>indefinite free access</b> milta rehta hai, ya silently access kat jata hai bina bataye. Dono galat hain.<br><br>
+ Fix — standard dunning flow:<br>
+ 1. Failed renewal → status <b>PAST_DUE</b> + <b>N-day grace window</b> (jaise 7 din).<br>
+ 2. Grace ke dauran access chalti rahe, par <b>reminder emails</b> jayein — day 0, day 3, day 7 ("payment failed, retry link").<br>
+ 3. Grace ke baad bhi unpaid → entitlements <b>suspend</b>.<br>
+ 4. Har reminder mein <b>retry payment link</b>.`,
+ kyun:'Cards fail hote rehte hain (insufficient funds, expiry). Bina retry+reminder ke revenue free mein leak hota hai.',
+ mock:`<div class="mock"><div class="r"><b>Renewal failed — 7-day grace</b></div>
+ <div class="tl">
+   <div class="seg amb">Day 0: PAST_DUE<br>📧 reminder #1 + retry link</div>
+   <div class="seg amb">Day 3: still unpaid<br>📧 reminder #2</div>
+   <div class="seg amb">Day 7: final warning<br>📧 "access suspends tomorrow"</div>
+   <div class="seg red">Day 8: SUSPENDED<br><span class="lb">entitlements off</span></div>
+ </div>
+ <div class="lb" style="margin-top:6px">Kisi bhi point payment aaye → <span class="ok">ACTIVE wapas</span>, dunning stop</div></div>`},
+
+{cat:'sub',num:22,type:'BE',st:'dep',hrs:'2h • 18 Nov',dep:'Task 14 ✓',
+ name:'Real Trial Support',
+ file:'plans table (trial_days col) + subscriptionService; remove aks_subscription hack',
+ kya:`Trial aaj ek <b>legacy hack</b> hai: <code>aks_subscription</code> table mein hardcoded <code>plan_id=3</code>, 7 din, tenant-scoped nahi, aur pehle API call pe <b>auto-grant</b> ho jata tha (Task 34 ne ab auto-start block kar diya).<br><br>
+ Fix — proper trial system:<br>
+ 1. <code>plans</code> table mein <code>trial_days</code> column — kaunsa plan kitne din trial deta hai.<br>
+ 2. Trial subscription <b>TRIALING</b> status mein (Task 14 enum mein already add hua).<br>
+ 3. <b>One-trial-per-tenant</b> constraint — ek tenant dobara trial nahi le sakta.<br>
+ 4. Trial end pe auto-expire → paid plan prompt.<br>
+ 5. Purana <code>aks_subscription</code> hack hata do.`,
+ kyun:'Abuse-proof, auditable trial chahiye — auto-grant + hardcoded plan billing drift ka source tha.',
+ mock:`<div class="mock"><div class="r"><b>Trial state machine</b></div>
+ <div class="r"><span class="node info">Signup → startTrial(plan with trial_days=14)</span></div>
+ <div class="arr"></div><span class="node good">TRIALING (14 days)<br><span class="lb">tenant already used trial? → reject</span></span>
+ <div class="r" style="margin-top:6px"><span class="node good">upgrade → ACTIVE<br><span class="lb">payment + full entitlement</span></span>
+ <span class="node bad">14 din khatam → EXPIRED<br><span class="lb">access off, "upgrade now" prompt</span></span></div>
+ <div class="lb" style="margin-top:6px">Old hack: <code style="text-decoration:line-through">auto-grant aks_subscription plan_id=3</code> — delete</div></div>`},
+
+// ============ D. INVOICE & GST ============
+{cat:'inv',num:25,type:'BE',st:'dep',hrs:'1h • 18 Nov',dep:'Task 24 (invoice numbering — parallel)',
+ name:'GST Compliance Fields on Invoice',
+ file:'buildTemplateData + tenant_billing_profiles table',
+ kya:`Invoice PDF pe <code>client_gstin</code>, <code>biller_gstin</code>, addresses — <b>sab NULL</b> print hote hain. <code>tenant_billing_profiles</code> table DB mein hai par code usko <b>read hi nahi karta</b>; biller block hardcoded hai.<br><br>
+ India mein B2B GST invoice ke liye ye fields <b>legally mandatory</b> hain:<br>
+ • Biller + client <b>GSTIN</b><br>
+ • <b>Place of supply</b> (state) — IGST vs CGST+SGST decide karta hai<br>
+ • <b>SAC/HSN code</b> (SaaS services ka SAC)<br>
+ • <b>Reverse-charge flag</b> agar applicable<br><br>
+ Fix: <code>buildTemplateData</code> mein tenant_billing_profiles + org profile se populate karo; biller profile config/env se aaye.`,
+ kyun:'GST-compliant invoice ke bina B2B customers input tax credit nahi le sakte — enterprise deals ke liye blocker.',
+ mock:`<div class="mock"><div class="r"><b>Invoice # INV/2026-27/000123</b></div>
+ <div class="grid2">
+  <div class="box g"><b>Billed By (biller profile — env/config)</b><div class="lb">Grovit Pvt Ltd<br>GSTIN: <span class="hl">29ABCDE1234F1Z5</span> ← abhi NULL<br>Address: Bengaluru, KA</div></div>
+  <div class="box"><b>Billed To (tenant_billing_profiles)</b><div class="lb">Acme Corp<br>GSTIN: <span class="hl">07FGHIJ5678K2L9</span> ← abhi NULL<br>Place of supply: Delhi</div></div>
+ </div>
+ <div class="box" style="margin-top:8px"><span class="lb">SAC: 998314 • Taxable ₹999 • IGST 18% ₹180 (inter-state) • Total ₹1,179</span></div></div>`},
+
+{cat:'inv',num:26,type:'BE',st:'dep',hrs:'2h • 19 Nov',dep:'Outbox / job runner (platform decision)',
+ name:'Async Invoice Pipeline — Webhook se Bahar Nikalo',
+ file:'webhook finalizer → job queue → invoice worker (puppeteer + S3 + SMTP)',
+ kya:`Abhi invoice ka poora pipeline — <b>Puppeteer PDF render + file upload + SMTP email</b> — webhook handler ke <b>andar synchronous</b> chalta hai. Aur addon finalizers mein <code>generateInvoice</code> <b>unawaited</b> hai → fail ho jaye to kisiko pata hi nahi chalta.<br><br>
+ Puppeteer slow hai (2-5s) aur flaky — ek hiccup se <b>poora webhook timeout</b> ya payment fulfill hone ke baad invoice silent-drop.<br><br>
+ Fix:<br>
+ 1. Webhook sirf <b>job enqueue</b> kare (outbox table / job runner), turant 200 return.<br>
+ 2. Worker: PDF → upload → email, <b>retry with backoff</b> (3 attempts).<br>
+ 3. Repeat fail → <b>dead-letter queue</b> + alert.`,
+ kyun:'Webhook path fast aur reliable hona chahiye — Razorpay timeout pe events retry karta hai, slow handler = duplicate events.',
+ mock:`<div class="mock"><div class="r"><b>Before vs After</b></div>
+ <div class="box" style="border-color:#ef4444"><b>Before:</b> webhook → fulfill → <span class="hl">PDF render (3s) → upload → SMTP</span> → 200<br><span class="lb">slow/flaky; unawaited = silent fail</span></div>
+ <div class="box" style="border-color:#22c55e;margin-top:8px"><b>After:</b> webhook → fulfill → enqueue invoice job → <b>200 instantly</b>
+ <div class="r" style="margin-top:6px"><span class="node info">queue</span>→<span class="node">worker: PDF→upload→email</span>→<span class="node good">done</span><span class="lb">| fail×3 → <b>dead-letter + alert</b></span></div></div></div>`},
+
+// ============ E. PLAN CHANGE & DATES ============
+{cat:'plan',num:28,type:'BE',st:'dep',hrs:'2h • 19 Nov',dep:'Tasks 14 ✓ + 24 (invoice numbering)',
+ name:'Proration on Plan Change',
+ file:'changePlan service/SP + invoice + tenant_quota',
+ kya:`Abhi <code>changePlan</code> sirf <code>plan_id</code> swap kar deta hai:<br>
+ • Purane plan ke <b>unused dinon ka credit</b> — nahi<br>
+ • Naye plan ka <b>prorated charge</b> — nahi<br>
+ • <b>Invoice / credit note</b> — nahi<br>
+ • <b>Quota re-init</b> — nahi (naya plan ka limit apply hi nahi hota)<br><br>
+ Matlab tenant mid-cycle <b>free downgrade</b> kar sakta hai.<br><br>
+ Fix — ek atomic transaction mein: prorated credit (unused days) + naye plan ka charge + invoice + credit note + quota snapshots regenerate + <code>tenant_quota</code> reinit.`,
+ kyun:'Proration billing ki basic expectation hai — bina iske har plan change paisa leak karta hai.',
+ mock:`<div class="mock"><div class="r"><b>Example: ₹999 → ₹1,999, mid-cycle upgrade</b></div>
+ <div class="box">Old plan ₹999/mo — 15 of 30 days used<br><span class="lb">unused credit = 999 × 15/30 =</span> <b>₹499.50</b></div>
+ <div class="box" style="margin-top:8px">New plan ₹1,999/mo — 15 days remaining<br><span class="lb">charge = 1999 × 15/30 =</span> <b>₹999.50</b></div>
+ <div class="box" style="margin-top:8px;border-color:#22c55e"><b>Net charge today: ₹999.50 − ₹499.50 = ₹500</b><br><span class="lb">+ invoice + credit note + quota re-init — sab ek txn mein</span></div></div>`},
+
+{cat:'plan',num:30,type:'BE',st:'pend',hrs:'1h • 19 Nov',dep:'None — kabhi bhi kar sakte ho',
+ name:'Date/Timezone Correctness',
+ file:'calculateSubscriptionDates',
+ kya:`<code>calculateSubscriptionDates</code> do bugs:<br><br>
+ 1. <b>Off-by-one:</b> server TZ mein compute karta hai fir <code>toISOString().split('T')[0]</code> — UTC convert hote hi <b>ek din aage/peeche</b> ho jata hai.<br>
+ 2. <b>QUARTERLY:</b> enum mein hai par code <code>'Unsupported billingCycle'</code> throw karta hai.<br><br>
+ Fix:<br>
+ • Dates <code>tenant.timezone</code> mein compute karo (date-fns-tz / luxon), DB mein <b>UTC store</b> karo.<br>
+ • QUARTERLY case implement karo (+3 months).<br>
+ • Edge tests: <b>31 Jan → 28/29 Feb</b>, leap year, month-end.`,
+ kyun:'Off-by-one = customer ko 1 din kam access ya 1 din zyada — dono case mein dispute.',
+ mock:`<div class="mock"><div class="r"><b>Bug example (aaj)</b></div>
+ <div class="code">// server TZ = IST (+5:30)
+new Date('2026-11-30T23:00+05:30')
+ .toISOString().split('T')[0]
+// → '2026-11-30'? Nahi — <span style="color:#f87171">'2026-11-30T17:30Z' → same day, but
+// IST midnight boundary cases mein +1/-1 din drift</span></div>
+ <div class="box" style="margin-top:8px"><b>Fix:</b> compute in <code>tenant.timezone</code> via luxon → store UTC<br>
+ <span class="lb">month-end: Jan 31 + 1mo → Feb 28 (last-day clamp), leap → Feb 29</span><br>
+ <span class="lb">QUARTERLY: start + 3 months</span></div></div>`},
+
+// ============ F. USAGE / OVERAGE / METERING ============
+{cat:'use',num:31,type:'BE',st:'dep',hrs:'2h • 20 Nov',dep:'Task 20 (scheduler pattern)',
+ name:'Automatic Overage Billing',
+ file:'tenant_overage_log → overage_bills generation job',
+ kya:`<code>overage_bills</code> aaj <b>manually</b> generate hote hain, aur unpaid overage <b>kuch block nahi karta</b> — customer unlimited overage kha sakta hai.<br><br>
+ Fix:<br>
+ 1. <b>Cycle-end cron:</b> <code>tenant_overage_log</code> se unbilled usage aggregate karo → <code>overage_bills</code> row auto-create.<br>
+ 2. Customer ko <b>notify + payment link</b>.<br>
+ 3. Grace ke baad bhi unpaid → <b>usage block</b> (entitlement check pe).`,
+ kyun:'Overage = metered revenue. Manual bills + no enforcement = free usage.',
+ mock:`<div class="mock"><div class="r"><b>Billing cycle end — cron</b></div>
+ <span class="node info">tenant_overage_log<br><span class="lb">unbilled: 4,200 msgs × ₹0.20</span></span>
+ <div class="arr"></div><span class="node">overage_bills row → ₹840<br>+ notify + Razorpay payment link</span>
+ <div class="r" style="margin-top:6px">
+  <span class="node good">paid → next cycle clean</span>
+  <span class="node bad">unpaid + grace over<br><span class="lb">usage block (entitlement deny)</span></span>
+ </div></div>`},
+
+{cat:'use',num:32,type:'BE',st:'dep',hrs:'1h • 20 Nov',dep:'Task 20',
+ name:'Addon Expiry — Subscription ke Saath Khatam',
+ file:'subscription_addons expiry logic in scheduler',
+ kya:`<code>subscription_addons.ends_at</code> store hota hai par <b>kabhi enforce nahi</b> hota — cancel/expire hui subscription ke addons <b>zinda rehte hain</b>, customer ko free mein addon milta rehta hai.<br><br>
+ Fix:<br>
+ 1. Jab subscription expire/cancel ho → uske saare addons bhi expire.<br>
+ 2. Renewal pe addon ka <code>validity_type</code> honor karo — ONETIME (renew mat karo), MONTHLY/QUARTERLY/YEARLY (sub ke saath renew + charge).`,
+ kyun:'Addon validity ke bina subscription cancellation ka matlab hi nahi.',
+ mock:`<div class="mock"><div class="r"><b>Sub + addon lifecycle</b></div>
+ <div class="tl">
+   <div class="seg grn">ACTIVE sub<br>addon: Chatbot Pro (MONTHLY)</div>
+   <div class="seg red">Sub EXPIRED/CANCELED<br><b>addon bhi expire</b></div>
+ </div>
+ <div class="lb" style="margin-top:4px">Renewal: MONTHLY addon → renew+charge • ONETIME addon → skip<br>
+ <span class="x">Before: sub dead, addon still granting features</span></div></div>`},
+
+{cat:'use',num:33,type:'BE',st:'dep',hrs:'2h • 20 Nov',dep:'Task 31',
+ name:'Unified Metering — Ek Source of Truth',
+ file:'tenant_quota vs usage_events/counters — merge into tenant_quota',
+ kya:`Usage count karne ke <b>2 parallel systems</b> hain:<br>
+ • <code>tenant_quota</code> (entitlement module)<br>
+ • <code>usage_events / counters</code> (purana usage module)<br><br>
+ Dono <b>alag numbers</b> dete hain, overage logic divergent hai, aur delete pe decrement ki koi guarantee nahi.<br><br>
+ Fix:<br>
+ 1. <code>tenant_quota</code> = <b>single source of truth</b>.<br>
+ 2. Purana usage module usi ke through route karo.<br>
+ 3. Semantics likho: <b>decrement-on-delete</b> karega ya nahi? cycle-end pe <b>rollover</b> ya reset?`,
+ kyun:'Do meters = do bills = disputes. Ek meter = ek jawab.',
+ mock:`<div class="mock"><div class="r"><b>Merge</b></div>
+ <div class="r"><span class="node bad">usage_events<br><span class="lb">count: 4,180</span></span><span class="x">≠</span><span class="node bad">tenant_quota<br><span class="lb">count: 4,200</span></span><span class="lb">← aaj ka drift</span></div>
+ <div class="arr"></div>
+ <div class="r"><span class="node good">tenant_quota (single source)<br><span class="lb">usage module isko hi read/write kare<br>decrement + rollover rules documented</span></span></div></div>`},
+
+// ============ G. ADMIN & HYGIENE ============
+{cat:'adm',num:38,type:'BE',st:'dep',hrs:'2h • 21 Nov',dep:'Task 14 ✓',
+ name:'Admin / Comp Tooling',
+ file:'admin subscription controller + createSubscription SP',
+ kya:`Do problems:<br><br>
+ 1. <b>SP param mismatch:</b> admin <code>createSubscription</code> call mein <code>countryCode</code>, <code>cycle</code>, dates SP ko sahi se pass hi nahi hote → sab <b>NULL</b> insert hota hai.<br>
+ 2. <b>Koi admin tooling nahi:</b> comp-grant (free sub dena), overage waive, manual adjust — sab ke liye DB mein haath daalna padta hai.<br><br>
+ Fix:<br>
+ • SP params fix karo (signature vs call site match).<br>
+ • Admin endpoints: <b>comp subscription</b>, <b>waive overage</b>, <b>manual entitlement override</b> — sab <b>audit log</b> ke saath (kaun kiya, kab, kyun).`,
+ kyun:'Support/sales ko comp dena common hai — DB edits risky aur unauditable hain.',
+ mock:`<div class="mock"><div class="r"><b>Admin Panel — Tenant Billing</b></div>
+ <div class="box r"><span class="grow">Acme Corp — Starter ₹999</span><span class="bd b-g">ACTIVE</span></div>
+ <div class="r" style="margin-top:8px"><span class="btn">Grant comp sub</span><span class="btn gho">Waive overage</span><span class="btn gho">Override entitlement</span></div>
+ <div class="box g" style="margin-top:8px"><b>Audit log</b><div class="lb">21 Nov 14:32 — admin@jyotiq waived ₹840 overage — "Goodwill: service outage"</div>
+ <div class="lb">20 Nov 09:10 — admin@jyotiq granted comp Starter 30d — "Sales demo"</div></div></div>`},
+
+{cat:'adm',num:39,type:'BE',st:'dep',hrs:'1h • 21 Nov',dep:'Task 4 (dead controller delete ke baad)',
+ name:'Dead Code + Debug Logs Cleanup',
+ file:'webhook path + payment files (console.log cleanup)',
+ kya:`Webhook/payment path pe <code>console.log</code> se <b>poora payment payload aur DB rows</b> print ho rahe hain — logs mein card metadata, amounts, tenant ids leak ho raha hai. Aur dead controller file abhi bhi padi hai.<br><br>
+ Fix:<br>
+ • <code>console.log(payload)</code> waghera hatao → <b>structured logger</b> (winston/pino) use karo, <b>secrets/sensitive fields redact</b> karo.<br>
+ • Dead files delete (Task 4 ke baad safe hai).<br>
+ • Useful logs rakho — event id, status transitions — par fields whitelist karke.`,
+ kyun:'Payment data logs mein = PCI/compliance violation + breach hone pe sab exposed.',
+ mock:`<div class="mock"><div class="r"><b>Before → After logs</b></div>
+ <div class="code">// ❌ before — console.log
+{"razorpay_payment_id":"pay_X",  <span style="color:#f87171">"card":{"last4":"1234","network":"visa"},
+ "amount":99900,"email":"a@b.com","notes":{...}}</div>
+ <div class="code">// ✅ after — structured, redacted
+{"event":"payment.captured","payment_id":"pay_X",
+ "amount":99900,"source_type":"PLAN","order_id":"ord_Y"}</div>
+ <div class="lb" style="margin-top:6px">Rule: payload dump nahi — sirf ids + amounts + status. Card/email kabhi nahi.</div></div>`},
+];
+
+// ---- render ----
+const root = document.getElementById('root');
+const nav = document.getElementById('navlinks');
+let html = '';
+CATS.forEach(c=>{
+  const tasks = T.filter(t=>t.cat===c.id);
+  if(!tasks.length) return;
+  nav.innerHTML += '<div class="grp">'+c.name+'</div>' + tasks.map(t=>'<a href="#t'+t.num+'">#'+t.num+' '+t.name.split('—')[0].split('(')[0].trim()+'</a>').join('');
+  html += '<div class="cat-title">'+c.name+'</div>';
+  tasks.forEach(t=>{
+    html += '<div class="task" id="t'+t.num+'"><div class="thead">'+
+      '<span class="tnum">#'+t.num+'</span><span class="tname">'+t.name+'</span>'+
+      '<span class="chip c-be">'+t.type+'</span>'+
+      '<span class="hrs">'+t.hrs+'</span>'+
+      '<span class="dep">⛓ '+t.dep+'</span>'+
+      '</div><div class="tbody">'+
+      '<div class="explain"><h4>File / Kahan</h4><div>'+t.file+'</div>'+
+      '<h4>Problem &amp; Fix</h4><div>'+t.kya+'</div>'+
+      (t.kyun?'<h4>Kyun zaroori</h4><div>'+t.kyun+'</div>':'')+
+      '</div><div class="mockwrap"><h4>Flow / Diagram</h4>'+t.mock+'</div>'+
+      '</div></div>';
+  });
+});
+root.innerHTML = html;
+</script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+/* ===================== BLOG SECTION ===================== */
+.seox-blog {
+  padding: 6rem 0;
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8ecff 100%);
+}
+
+.seox-blog-card {
+  background: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.seox-blog-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+  z-index: 3;
+}
+
+/* Mobile/touch devices: avoid "stuck hover" causing visual overlap */
+@media (hover: none) and (pointer: coarse) {
+  .seox-blog-card:hover {
+    transform: none;
+  }
+}
+
+.seox-blog-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.seox-blog-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.seox-blog-meta {
+  display: flex;
+  gap: 16px;
+  padding: 20px 24px 0;
+  font-size: 0.875rem;
+  color: #888;
+}
+
+.seox-blog-card h4 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  padding: 12px 24px;
+  line-height: 1.4;
+}
+
+.seox-blog-card p {
+  color: #666;
+  line-height: 1.7;
+  padding: 0 24px 24px;
+}
+
+.seox-blog-card .seox-btn-primary {
+  margin: 0 24px 32px;
+}
+
+/* Blog CTA button: keep it tidy on mobile (avoid odd full-width look) */
+@media (max-width: 767.98px) {
+  .seox-blog-card .seox-btn-primary {
+    width: auto;
+    justify-content: center;
+    padding: 14px 22px;
+    font-size: 0.875rem;
+    margin: 0 18px 22px;
+  }
+}
+
+/* ===================== CTA SECTION - IMAGE TOUCHES BOTTOM ===================== */
+.CTASection-compact {
+  position: relative;
+  height: 50vh;
+  min-height: 450px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #6366f1 0%, #3b82f6 50%, #00d4ff 100%);
+}
+
+/* Add this to force full height layout */
+.CTASection-compact .container-fluid {
+  height: 100%;
+}
+
+.CTASection-compact .row {
+  height: 100%;
+}
+
+.CTASection-compact .col-lg-6 {
+  height: 100%;
+}
+
+/* Left Content */
+.CTASection-compact-content {
+  padding: 40px 60px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.CTASection-compact-title {
+  font-size: 2.25rem;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.CTASection-compact-description {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 1.5rem;
+  max-width: 480px;
+}
+
+/* Compact Form */
+.CTASection-compact-form {
+  display: flex;
+  gap: 12px;
+  max-width: 500px;
+}
+
+.CTASection-compact-input {
+  flex: 1;
+  padding: 14px 20px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
+  font-size: 0.9375rem;
+  color: #ffffff;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.CTASection-compact-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.CTASection-compact-input:focus {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.CTASection-compact-btn {
+  padding: 14px 28px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.CTASection-compact-btn:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.CTASection-compact-arrow {
+  transition: transform 0.3s ease;
+}
+
+.CTASection-compact-btn:hover .CTASection-compact-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* Right Visual Area - FULL HEIGHT */
+.CTASection-compact-visual {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Background Image - FILLS ENTIRE CONTAINER */
+.CTASection-compact-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Floating Social Icons - ALL WELL WITHIN BOUNDS */
+.CTASection-compact-icon {
+  position: absolute;
+  width: 55px;
+  height: 55px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #ffffff;
+  animation: CTASection-compact-float 5s ease-in-out infinite;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.CTASection-compact-icon:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1) !important;
+}
+
+/* Icon Positions - SAFE BOUNDARIES */
+.CTASection-compact-icon-1 {
+  top: 12%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.CTASection-compact-icon-2 {
+  top: 10%;
+  left: 60%;
+  animation-delay: 0.5s;
+  width: 50px;
+  height: 50px;
+  font-size: 1rem;
+}
+
+.CTASection-compact-icon-3 {
+  top: 38%;
+  left: 75%;
+  animation-delay: 1s;
+}
+
+.CTASection-compact-icon-4 {
+  top: 22%;
+  left: 38%;
+  animation-delay: 1.5s;
+  width: 65px;
+  height: 65px;
+  font-size: 0.8125rem;
+}
+
+.CTASection-compact-icon-5 {
+  top: 58%;
+  left: 18%;
+  animation-delay: 2s;
+  width: 52px;
+  height: 52px;
+}
+
+.CTASection-compact-icon-6 {
+  top: 68%;
+  left: 68%;
+  animation-delay: 2.5s;
+}
+
+.CTASection-compact-icon-7 {
+  top: 75%;
+  left: 32%;
+  animation-delay: 3s;
+  width: 50px;
+  height: 50px;
+}
+
+.CTASection-compact-icon-8 {
+  top: 60%;
+  left: 50%;
+  animation-delay: 3.5s;
+  width: 48px;
+  height: 48px;
+}
+
+/* Compact Float Animation */
+@keyframes CTASection-compact-float {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(5deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1199.98px) {
+  .CTASection-compact-content {
+    padding: 35px 50px;
+  }
+
+  .CTASection-compact-title {
+    font-size: 2rem;
+  }
+
+  .CTASection-compact-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1rem;
+  }
+
+  .CTASection-compact-icon-4 {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .seox-blog {
+    padding: 4rem 0;
+  }
+
+  .CTASection-compact {
+    height: auto;
+    min-height: auto;
+  }
+
+  .CTASection-compact .container-fluid,
+  .CTASection-compact .row,
+  .CTASection-compact .col-lg-6 {
+    height: auto;
+  }
+
+  .CTASection-compact-content {
+    padding: 40px;
+    height: auto;
+    min-height: 400px;
+  }
+
+  .CTASection-compact-title {
+    font-size: 1.875rem;
+  }
+
+  .CTASection-compact-description {
+    font-size: 0.875rem;
+  }
+
+  .CTASection-compact-visual {
+    height: 400px;
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .seox-blog {
+    padding: 3rem 0;
+  }
+
+  .CTASection-compact {
+    height: auto;
+  }
+
+  .CTASection-compact-content {
+    padding: 30px 20px;
+    min-height: auto;
+  }
+
+  .CTASection-compact-title {
+    font-size: 1.5rem;
+  }
+
+  .CTASection-compact-form {
+    flex-direction: column;
+  }
+
+  .CTASection-compact-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .CTASection-compact-visual {
+    height: 350px;
+    min-height: 350px;
+  }
+
+  .CTASection-compact-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 0.9375rem;
+  }
+
+  .CTASection-compact-icon-4 {
+    width: 52px;
+    height: 52px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .seox-blog {
+    padding: 2.5rem 0;
+  }
+
+  .CTASection-compact-title {
+    font-size: 1.375rem;
+  }
+
+  .CTASection-compact-visual {
+    height: 300px;
+    min-height: 300px;
+  }
+}
+
+/* Blog Tag Badge */
+.seox-blog-image {
+  position: relative;
+}
+
+.seox-blog-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 0.28rem 0.75rem;
+  border-radius: 50px;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}

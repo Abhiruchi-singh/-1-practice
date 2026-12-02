@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #1a1a1a;
+      background: #fff;
+    }
+
+    .page {
+      padding: 48px;
+      max-width: 794px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 32px;
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: 700;
+      color: #01696f;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: #9a9a9a;
+      margin-top: 3px;
+    }
+
+    .inv-right {
+      text-align: right;
+    }
+
+    .inv-right h1 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #1a1a1a;
+    }
+
+    .inv-right .inv-number {
+      font-size: 13px;
+      color: #6b6b6b;
+      margin-top: 4px;
+    }
+
+    .inv-right .inv-date {
+      font-size: 12px;
+      color: #9a9a9a;
+      margin-top: 2px;
+    }
+
+    .inv-right .inv-type {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      background: #f3f0ec;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #4a4a4a;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #e8e5e0;
+      margin: 24px 0;
+    }
+
+    /* Parties */
+    .parties {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      gap: 40px;
+    }
+
+    .party {
+      flex: 1;
+    }
+
+    .party h3 {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #9a9a9a;
+      margin-bottom: 10px;
+    }
+
+    .party .pname {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+    }
+
+    .party p {
+      font-size: 12px;
+      color: #4a4a4a;
+      line-height: 1.8;
+    }
+
+    .party .gstin {
+      font-size: 11px;
+      color: #9a9a9a;
+      margin-top: 4px;
+    }
+
+    .bill-to {
+      text-align: right;
+    }
+
+    /* Status + Payment */
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f7f6f2;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 28px;
+    }
+
+    .status-row .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #9a9a9a;
+    }
+
+    .status-row .value {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .badge-paid {
+      background: #d4dfcc;
+      color: #1e3f0a;
+    }
+
+    .badge-pending {
+      background: #e9e0c6;
+      color: #8a5b00;
+    }
+
+    .badge-failed {
+      background: #e0ced7;
+      color: #561740;
+    }
+
+    .badge-refunded {
+      background: #c6d8e4;
+      color: #0b3751;
+    }
+
+    .badge-waived {
+      background: #dacfde;
+      color: #431673;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    thead tr {
+      background: #1a1a1a;
+    }
+
+    thead th {
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+    }
+
+    thead th.right {
+      text-align: right;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #f0ede8;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody td {
+      padding: 12px;
+      font-size: 12px;
+      color: #1a1a1a;
+      vertical-align: top;
+    }
+
+    tbody td.right {
+      text-align: right;
+    }
+
+    tbody td .td-label {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    tbody td .td-sub {
+      font-size: 11px;
+      color: #9a9a9a;
+      margin-top: 2px;
+      line-height: 1.5;
+    }
+
+    /* Totals */
+    .totals-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .totals {
+      width: 300px;
+    }
+
+    .totals-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      font-size: 13px;
+      color: #4a4a4a;
+    }
+
+    .totals-row .tl {
+      color: #9a9a9a;
+    }
+
+    .totals-row.discount .tv {
+      color: #01696f;
+    }
+
+    .totals-row.tax .tv {
+      color: #964219;
+    }
+
+    .totals-row.grand {
+      border-top: 2px solid #1a1a1a;
+      margin-top: 10px;
+      padding-top: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #1a1a1a;
+    }
+
+    /* Notes */
+    .notes-box {
+      margin-top: 28px;
+      padding: 14px 16px;
+      background: #f7f6f2;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #4a4a4a;
+      line-height: 1.7;
+    }
+
+    .notes-box strong {
+      color: #1a1a1a;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid #e8e5e0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .footer-left p {
+      font-size: 11px;
+      color: #9a9a9a;
+      line-height: 1.8;
+    }
+
+    .footer-right {
+      text-align: right;
+      font-size: 10px;
+      color: #bbb;
+    }
+
+    .thank-you {
+      font-size: 14px;
+      font-weight: 700;
+      color: #01696f;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- Header -->
+    <div class="header">
+
+      <!-- Left -->
+      <div>
+
+        <!-- Bigger Logo -->
+        <img src="https://grovit.ai/api/v1/images/astroraaga_ai_services.png" alt="Grovit Logo"
+          style="width:180px; height:auto; object-fit:contain;" />
+
+        <!-- Contact Info -->
+        <div class="logo-sub" style="display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-top:10px;">
+
+          <!-- Email -->
+          <span style="display:flex; align-items:center; gap:6px;">
+            <span style="font-size:12px;">✉</span>
+            <span>{{biller.email}}</span>
+          </span>
+
+          <!-- Phone -->
+          {{#if biller.phone}}
+          <span style="display:flex; align-items:center; gap:6px;">
+            <span style="font-size:12px;">☎</span>
+            <span>{{biller.phone}}</span>
+          </span>
+          {{/if}}
+
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="inv-right">
+        <h1>INVOICE</h1>
+        <div class="inv-number"># {{invoice.invoiceNumber}}</div>
+        <div class="inv-date">{{invoice.invoiceDate}}</div>
+        <div class="inv-type">{{invoice.sourceTypeLabel}}</div>
+      </div>
+
+    </div>
+
+    <hr class="divider">
+
+    <!-- Parties -->
+    <div class="parties">
+      <div class="party">
+        <h3>Billed To</h3>
+        <div class="pname">{{client.name}}</div>
+        <p>{{client.mobile}}</p>
+        {{#if client.email}}<p>{{client.email}}</p>{{/if}}
+      </div>
+    </div>
+
+    <!-- Status Row -->
+    <div class="status-row">
+      <div>
+        <div class="label">Order / Ref</div>
+        <div class="value">{{invoice.sourceRef}}</div>
+      </div>
+      <div>
+        <div class="label">Payment Method</div>
+        <div class="value">{{invoice.paymentMethod}}</div>
+      </div>
+      {{#if invoice.paymentRef}}
+      <div>
+        <div class="label">Transaction ID</div>
+        <div class="value">{{invoice.paymentRef}}</div>
+      </div>
+      {{/if}}
+      <div style="text-align:right">
+        <div class="label">Status</div>
+        <div style="margin-top:4px">
+          <span class="badge badge-{{invoice.paymentStatusClass}}">{{invoice.paymentStatus}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Line Items -->
+    <table>
+      <thead>
+        <tr>
+          <th style="width:42%">Description</th>
+          <th>
+            Period / Date
+            {{#if invoice.dateFormat}}
+            <span style="font-size:9px;font-weight:400;color:#ddd;">
+              ({{invoice.dateFormat}})
+            </span>
+            {{/if}}
+          </th>
+          <th class="right">Qty</th>
+          <th class="right">Unit Price</th>
+          <th class="right">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each lineItems}}
+        <tr>
+          <td>
+            <div class="td-label">{{this.name}}</div>
+            {{#if this.description}}<div class="td-sub">{{this.description}}</div>{{/if}}
+            {{#if this.providerName}}<div class="td-sub">Provider: {{this.providerName}}</div>{{/if}}
+            {{#if this.variantName}}<div class="td-sub">{{this.variantName}}</div>{{/if}}
+          </td>
+          <td>
+            {{#if this.period}}<div class="td-label">{{this.period}}</div>{{/if}}
+            {{#if this.scheduledDate}}<div class="td-sub">{{this.scheduledDate}}</div>{{/if}}
+            {{#if this.scheduledTime}}<div class="td-sub">{{this.scheduledTime}}</div>{{/if}}
+          </td>
+          <td class="right">{{this.quantity}} {{this.unit}}</td>
+          <td class="right">{{../invoice.currencySymbol}} {{this.unitPrice}}</td>
+          <td class="right">{{../invoice.currencySymbol}} {{this.lineTotal}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+
+    <!-- Totals -->
+    <div class="totals-wrap">
+      <div class="totals">
+
+        <!-- Subtotal -->
+        <div class="totals-row">
+          <span class="tl">Subtotal</span>
+          <span class="tv">
+            {{invoice.currencySymbol}} {{invoice.subtotal}}
+          </span>
+        </div>
+
+        <!-- Discount -->
+        {{#if invoice.hasDiscount}}
+        <div class="totals-row discount">
+          <span class="tl">
+            Discount
+            {{#if invoice.discountPercentage}}
+            ({{invoice.discountPercentage}}%)
+            {{/if}}
+          </span>
+          <span class="tv">
+            − {{invoice.currencySymbol}} {{invoice.discountAmount}}
+          </span>
+        </div>
+
+        <div class="totals-row">
+          <span class="tl">Taxable Amount</span>
+          <span class="tv">
+            {{invoice.currencySymbol}} {{invoice.taxableAmount}}
+          </span>
+        </div>
+        {{/if}}
+
+        <!-- Tax -->
+        {{#if invoice.taxAmount}}
+        <div class="totals-row tax">
+          <span class="tl">
+            Tax / GST
+            {{#if invoice.taxPercentage}}
+            ({{invoice.taxPercentage}}%)
+            {{/if}}
+          </span>
+          <span class="tv">
+            + {{invoice.currencySymbol}} {{invoice.taxAmount}}
+          </span>
+        </div>
+        {{/if}}
+
+        <!-- Grand Total -->
+        <div class="totals-row grand">
+          <span>Total</span>
+          <span>
+            {{invoice.currencySymbol}} {{invoice.totalAmount}}
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+    {{#if invoice.notes}}
+    <div class="notes-box"><strong>Notes:</strong> {{invoice.notes}}</div>
+    {{/if}}
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="footer-left">
+        <p class="thank-you">Thank you for your business!</p>
+        <p>Astroraaga AI Solutions Private Limited · support@astroraag.com</p>
+        {{#if biller.footerNote}}<p>{{biller.footerNote}}</p>{{/if}}
+      </div>
+      <div class="footer-right">
+        <p>Generated: {{invoice.generatedAt}}</p>
+        <p>Invoice # {{invoice.invoiceNumber}}</p>
+      </div>
+    </div>
+
+  </div>
+</body>
+
+</html>

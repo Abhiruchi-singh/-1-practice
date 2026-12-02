@@ -1,0 +1,502 @@
+@layer bootstrap, theme, base, components, utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Hind:wght@300;400;500;600;700&display=swap');
+@import "bootstrap/dist/css/bootstrap.min.css" layer(bootstrap);
+@import "bootstrap-icons/font/bootstrap-icons.css" layer(bootstrap);
+@import "tailwindcss";
+
+/* JyotiQ B2B — brand design tokens (Tailwind v4 @theme) */
+
+@theme {
+  /* Brand — blue #1d4ed8 family */
+  --color-brand: #1d4ed8;
+  --color-brand-dark: #1e40af;
+  --color-brand-xdark: #1e3a8a;
+  --color-brand-light: #dbeafe;
+  --color-brand-soft: #eff6ff;
+  --color-brand-ring: #93c5fd;
+  --color-brand-border: #bfdbfe;
+
+  /* App backgrounds */
+  --color-app-bg: #f0f2f5;
+  --color-app-card: #ffffff;
+  --color-app-panel: #f7f8fa;
+  --color-app-muted: #f1f5f9;
+
+  /* Text */
+  --color-text-primary: #111b21;
+  --color-text-secondary: #3b4a54;
+  --color-text-tertiary: #667781;
+  --color-text-muted: #8696a0;
+
+  /* Borders */
+  --color-border-light: #e9edef;
+  --color-border-medium: #bfdbfe;
+
+  /* Status */
+  --color-info: #3b82f6;
+  --color-info-bg: #dbeafe;
+  --color-info-ring: #93c5fd;
+  --color-warn: #f59e0b;
+  --color-warn-bg: #fef3c7;
+  --color-danger: #e53935;
+  --color-danger-bg: #fdecea;
+  --color-danger-ring: #f9dddb;
+  --color-violet: #a855f7;
+  --color-violet-bg: #f3e8ff;
+  --color-sky: #0ea5e9;
+  --color-sky-bg: #e0f2fe;
+}
+
+/* ── Global font variable — updated dynamically per language by LanguageContext ── */
+:root {
+  --font-primary: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  @apply antialiased;
+  font-family: var(--font-primary);
+  background-color: var(--color-app-bg);
+  color: var(--color-text-primary);
+  font-feature-settings: "cv02", "cv05", "cv11";
+  letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-primary);
+  color: var(--color-text-primary);
+}
+
+/* ── Semantic typography utility classes ────────────────────────────────────
+   Use these for consistent type hierarchy across all post-login pages.
+   All sizes follow the compact B2B density of this app.
+   ── */
+
+/* Page-level display — hero numbers, upgrade CTA headings */
+.typo-display {
+  font-family: var(--font-primary);
+  font-size: 1.75rem;    /* 28px */
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Page title / main section heading */
+.typo-h1 {
+  font-family: var(--font-primary);
+  font-size: 1.375rem;   /* 22px */
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+}
+
+/* Card heading / modal title */
+.typo-h2 {
+  font-family: var(--font-primary);
+  font-size: 1.125rem;   /* 18px */
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* Sub-section heading / flyout panel title */
+.typo-h3 {
+  font-family: var(--font-primary);
+  font-size: 0.9375rem;  /* 15px */
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Field label heading / card sub-title */
+.typo-h4 {
+  font-family: var(--font-primary);
+  font-size: 0.8125rem;  /* 13px */
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+}
+
+/* Primary body text */
+.typo-body-lg {
+  font-family: var(--font-primary);
+  font-size: 0.875rem;   /* 14px */
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Standard body — most table rows, descriptions */
+.typo-body {
+  font-family: var(--font-primary);
+  font-size: 0.8125rem;  /* 13px */
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+/* Compact body — secondary info inside cards */
+.typo-body-sm {
+  font-family: var(--font-primary);
+  font-size: 0.75rem;    /* 12px */
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Form labels, pill text, nav item labels */
+.typo-label {
+  font-family: var(--font-primary);
+  font-size: 0.6875rem;  /* 11px */
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+/* Supporting captions, timestamps, meta info */
+.typo-caption {
+  font-family: var(--font-primary);
+  font-size: 0.625rem;   /* 10px */
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+/* Tiny badges, eyebrow labels, tracking text */
+.typo-micro {
+  font-family: var(--font-primary);
+  font-size: 0.5625rem;  /* 9px */
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Stat numbers in KPI cards */
+.typo-stat {
+  font-family: var(--font-primary);
+  font-size: 1.5rem;     /* 24px */
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Navigation item labels */
+.typo-nav {
+  font-family: var(--font-primary);
+  font-size: 0.78125rem; /* 12.5px */
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+/* Hindi glyphs (matras) need a bit more vertical room. */
+:root[data-lang='hi'] .typo-nav {
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-border-light);
+  border-radius: 999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Visible scrollbar for slide-over drawer panels. */
+.drawer-scrollbar {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 transparent;
+}
+.drawer-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  -webkit-appearance: none;
+  display: block;
+}
+.drawer-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.drawer-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+  min-height: 40px;
+  display: block;
+}
+.drawer-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+  background-clip: padding-box;
+}
+.drawer-scrollbar::-webkit-scrollbar-thumb:active {
+  background: #64748b;
+  background-clip: padding-box;
+}
+
+.modal-scrollbar {
+  scrollbar-gutter: stable;
+  scrollbar-width: auto;
+  scrollbar-color: #b8b8b8 #ececec;
+}
+.modal-scrollbar::-webkit-scrollbar {
+  width: 12px;
+  -webkit-appearance: none;
+  display: block;
+}
+.modal-scrollbar::-webkit-scrollbar-track {
+  background: #ececec;
+  border-left: 1px solid #d4d4d4;
+  display: block;
+}
+.modal-scrollbar::-webkit-scrollbar-thumb {
+  background: #b8b8b8;
+  border: 2px solid #ececec;
+  border-radius: 0;
+  min-height: 32px;
+  display: block;
+}
+.modal-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #9e9e9e;
+}
+.modal-scrollbar::-webkit-scrollbar-thumb:active {
+  background: #7a7a7a;
+}
+.modal-scrollbar::-webkit-scrollbar-corner {
+  background: #ececec;
+}
+
+.sidebar-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-text-muted) transparent;
+}
+.sidebar-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-border-light);
+  border-radius: 999px;
+}
+.sidebar-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+.table-x-scroll {
+  overflow-x: scroll;
+  overflow-y: hidden;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-text-muted) var(--color-app-muted);
+}
+.table-x-scroll::-webkit-scrollbar {
+  height: 10px;
+  -webkit-appearance: none;
+}
+.table-x-scroll::-webkit-scrollbar-track {
+  background: var(--color-app-muted);
+  border-radius: 999px;
+}
+.table-x-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-text-muted);
+  border-radius: 999px;
+  min-width: 40px;
+}
+
+.table-x-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+/* All contacts: hide native X scrollbar on table body; use synced track instead */
+.contacts-table-body-scroll {
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.contacts-table-body-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.contacts-table-h-track-wrap {
+  box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.contacts-table-h-track-wrap--fixed {
+  box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.12);
+}
+
+.contacts-table-h-track {
+  overflow-x: scroll;
+  overflow-y: hidden;
+  width: 100%;
+  height: 14px;
+  cursor: ew-resize;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-text-muted) var(--color-app-muted);
+}
+
+.contacts-table-h-track--auto {
+  overflow-x: auto;
+}
+
+.contacts-table-h-track::-webkit-scrollbar {
+  height: 10px;
+}
+
+.contacts-table-h-track::-webkit-scrollbar-track {
+  background: var(--color-app-muted);
+  border-radius: 999px;
+}
+
+.contacts-table-h-track::-webkit-scrollbar-thumb {
+  background: var(--color-text-muted);
+  border-radius: 999px;
+  min-width: 48px;
+}
+
+.contacts-table-h-track::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+.contacts-table-grid tbody tr:nth-child(even) {
+  background-color: #fafbfc;
+}
+
+.contacts-table-grid tbody tr:hover {
+  background-color: #f5f6f6 !important;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0;
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  z-index: 10;
+}
+
+.ds-card {
+  background-color: var(--color-app-card);
+  border-radius: 16px;
+  border: 1px solid var(--color-border-light);
+}
+
+.ds-card-hover {
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.ds-card-hover:hover {
+  box-shadow: 0 4px 16px rgba(29, 78, 216, 0.12);
+  border-color: var(--color-brand-ring);
+}
+
+.ds-btn-primary {
+  background-color: var(--color-brand);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: background-color 0.15s;
+}
+.ds-btn-primary:hover {
+  background-color: var(--color-brand-dark);
+}
+.ds-btn-primary:active {
+  background-color: var(--color-brand-xdark);
+}
+
+.ds-btn-secondary {
+  background-color: var(--color-app-bg);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  border: 1px solid var(--color-border-light);
+  border-radius: 12px;
+  transition: background-color 0.15s;
+}
+.ds-btn-secondary:hover {
+  background-color: var(--color-border-light);
+}
+
+.ds-btn-ghost {
+  color: var(--color-brand-dark);
+  font-weight: 600;
+  border-radius: 12px;
+  transition: background-color 0.15s;
+}
+.ds-btn-ghost:hover {
+  background-color: var(--color-brand-light);
+}
+
+.ds-bg-app {
+  background-color: var(--color-app-bg);
+}
+.ds-bg-panel {
+  background-color: var(--color-app-panel);
+}
+.ds-bg-muted {
+  background-color: var(--color-app-muted);
+}
+
+/* ── Global skeleton / shimmer (used by components/ui/Skeleton.jsx) ───────── */
+.jq-skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-app-muted);
+}
+.jq-skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 42%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(255, 255, 255, 0.35) 58%,
+    transparent 100%
+  );
+  animation: jq-skeleton-shimmer-x 1.45s ease-in-out infinite;
+}
+@keyframes jq-skeleton-shimmer-x {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jq-skeleton-shimmer::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@keyframes floatGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(29,78,216,0.3), 0 0 20px rgba(29,78,216,0.1); transform: scale(1); }
+  50% { box-shadow: 0 0 20px rgba(29,78,216,0.6), 0 0 48px rgba(29,78,216,0.25); transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}

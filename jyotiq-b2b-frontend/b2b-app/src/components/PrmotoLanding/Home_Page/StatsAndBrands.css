@@ -1,0 +1,323 @@
+/* ===================== STATS AND BRANDS SECTION ===================== */
+.StatsAndBrands-hero {
+  padding: 5rem 0;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.StatsAndBrands-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.StatsAndBrands-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* Visual */
+.StatsAndBrands-visual {
+  position: relative;
+}
+
+.StatsAndBrands-image-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.04),
+    0 20px 50px rgba(15, 23, 42, 0.1);
+  aspect-ratio: 4 / 3;
+}
+
+.StatsAndBrands-image-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(0, 118, 192, 0.08));
+  z-index: 1;
+}
+
+.StatsAndBrands-image-card img {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.StatsAndBrands-floating-badge {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.StatsAndBrands-badge-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.StatsAndBrands-badge-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.StatsAndBrands-badge-title {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.StatsAndBrands-badge-subtitle {
+  font-size: 0.6875rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* Content */
+.StatsAndBrands-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.StatsAndBrands-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.875rem;
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 50px;
+  width: fit-content;
+}
+
+.StatsAndBrands-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6366f1;
+}
+
+.StatsAndBrands-badge span:last-child {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #4338ca;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.StatsAndBrands-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 900;
+  color: #0a1628;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.StatsAndBrands-gradient-text {
+  background: linear-gradient(90deg, #0076c0 0%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.StatsAndBrands-description {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0;
+}
+
+/* Features */
+.StatsAndBrands-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+.StatsAndBrands-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 0.875rem;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  border-radius: 14px;
+  transition: all 0.3s ease;
+}
+
+.StatsAndBrands-feature-item:hover {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.StatsAndBrands-feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.StatsAndBrands-feature-text strong {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.2rem;
+}
+
+.StatsAndBrands-feature-text p {
+  font-size: 0.8125rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* CTA Button */
+.StatsAndBrands-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.75rem;
+  background: linear-gradient(135deg, #6366f1 0%, #0076c0 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: fit-content;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+}
+
+.StatsAndBrands-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(99, 102, 241, 0.5);
+}
+
+.StatsAndBrands-cta-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.StatsAndBrands-cta-btn:hover svg {
+  transform: translateX(4px);
+}
+
+/* Trust Indicators */
+.StatsAndBrands-trust {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 0.5rem;
+}
+
+.StatsAndBrands-trust-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.StatsAndBrands-trust-number {
+  font-size: 1.5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #0076c0 0%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+
+.StatsAndBrands-trust-label {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.StatsAndBrands-trust-divider {
+  width: 1px;
+  height: 32px;
+  background: #e2e8f0;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 991.98px) {
+  .StatsAndBrands-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .StatsAndBrands-visual {
+    order: 2;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .StatsAndBrands-hero {
+    padding: 3.5rem 0;
+  }
+
+  .StatsAndBrands-title {
+    font-size: 1.5rem;
+  }
+
+  .StatsAndBrands-trust {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 1rem;
+  }
+
+  .StatsAndBrands-trust-divider {
+    display: none;
+  }
+
+  .StatsAndBrands-trust-number {
+    font-size: 1.25rem;
+  }
+
+  .StatsAndBrands-content {
+    gap: 0.75rem;
+  }
+
+  .StatsAndBrands-features {
+    margin-top: -1rem;
+  }
+}

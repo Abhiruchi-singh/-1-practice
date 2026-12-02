@@ -1,0 +1,240 @@
+/**
+ * Client Chat layout — mirrors WhatsApp Web structure:
+ *
+ *   shell (explicit px height)
+ *     └─ workspace (flex row, height 100%)
+ *          ├─ contacts (column)
+ *          └─ chat (column)
+ *               └─ panel (flex column, height 100%)
+ *                    ├─ header   flex: 0 0 auto
+ *                    ├─ messages flex: 1 1 0%; overflow-y: auto; min-height: 0
+ *                    └─ composer flex: 0 0 auto   ← always visible
+ *
+ * No position:fixed on the page shell (that was the tablet bug).
+ */
+
+:root {
+  --cc-contacts-w: 360px;
+  --cc-panel-header-h: 56px;
+}
+
+.cc-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0%;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  overflow: hidden;
+  background: #f0f2f5;
+}
+
+.cc-page__body {
+  position: relative;
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cc-workspace {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  flex: 1 1 0%;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #f0f2f5;
+}
+
+.cc-contacts {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border-right: 1px solid #e9edef;
+}
+
+.cc-contacts__toolbar {
+  flex: 0 0 auto;
+  border-bottom: 1px solid #e9edef;
+  background: #f7f8fa;
+}
+
+.cc-contacts__list {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff;
+}
+
+.cc-chat {
+  display: none;
+  position: relative;
+  flex: 1 1 0%;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #f0f2f5;
+}
+
+.cc-chat-fill {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Flex column panel — WhatsApp pattern */
+.cc-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #f0f2f5;
+}
+
+.cc-panel__header {
+  position: relative;
+  flex: 0 0 auto;
+  height: var(--cc-panel-header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.625rem;
+  background: #f7f8fa;
+  border-bottom: 1px solid #d8dee4;
+  box-shadow: 0 1px 3px rgba(11, 20, 26, 0.08);
+  /* Keep menus (assign / status / more) above the message list; do not clip them. */
+  z-index: 30;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.cc-panel__messages {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 0.75rem;
+  position: relative;
+  background: #f0f2f5;
+  box-sizing: border-box;
+}
+
+.cc-panel__composer {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 20;
+  background: #f0f2f5;
+  border-top: 1px solid #e9edef;
+  box-sizing: border-box;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.cc-panel__empty {
+  flex: 1 1 0%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #f0f2f5;
+}
+
+.cc-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #f0f2f5;
+  padding: 0.5rem 0.625rem;
+}
+
+@media (max-width: 1023.98px) {
+  .cc-contacts.cc-contacts--chat-open {
+    display: none;
+  }
+
+  .cc-chat.cc-chat--open {
+    display: flex;
+  }
+
+  .cc-chat:not(.cc-chat--open) {
+    display: none;
+  }
+}
+
+/* Mobile bottom tab navigation (< lg) — hidden on desktop and while a
+   conversation is open (WhatsApp-style). Browsers without :has() support
+   simply keep the bar visible. */
+.cc-mobile-tabs {
+  display: none;
+}
+
+@media (max-width: 1023.98px) {
+  .cc-mobile-tabs {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: stretch;
+    border-top: 1px solid #e9edef;
+    background: #ffffff;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .cc-page:has(.cc-chat--open) .cc-mobile-tabs {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --cc-panel-header-h: 60px;
+  }
+
+  .cc-contacts,
+  .cc-contacts.cc-contacts--chat-open {
+    display: flex;
+    width: var(--cc-contacts-w);
+    flex: 0 0 var(--cc-contacts-w);
+  }
+
+  .cc-chat,
+  .cc-chat.cc-chat--open,
+  .cc-chat:not(.cc-chat--open) {
+    display: flex;
+  }
+
+  .cc-panel__header {
+    padding-inline: 1rem;
+  }
+
+  .cc-panel__messages {
+    padding: 1rem;
+  }
+
+  .cc-input {
+    padding-inline: 0.75rem;
+  }
+}

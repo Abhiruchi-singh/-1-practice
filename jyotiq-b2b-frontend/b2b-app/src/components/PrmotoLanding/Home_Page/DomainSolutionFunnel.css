@@ -1,0 +1,144 @@
+.dsf-section {
+  width: 100%;
+  background-color: transparent;
+  padding: 2rem 0 0 0; /* Slightly increased from 1rem */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+@media (max-width: 768px) {
+  /* Default 2rem top padding is preserved, creating a slightly larger gap */
+}
+
+/* MARQUEES */
+.dsf-marquee-container {
+  width: 100vw;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  display: flex;
+  padding: 0.25rem 0;
+}
+
+.dsf-marquee-bottom {
+  margin-top: 10px;
+}
+
+
+
+.dsf-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 3rem;
+  will-change: transform;
+}
+
+/* Marquee Animations */
+.dsf-track-left-to-right {
+  animation: dsfScrollLeftToRight 40s linear infinite;
+  /* Shift initial position back so it starts smoothly */
+  transform: translateX(-33.33%);
+}
+
+.dsf-track-right-to-left {
+  animation: dsfScrollRightToLeft 40s linear infinite;
+}
+
+@keyframes dsfScrollLeftToRight {
+  0% { transform: translateX(-33.33%); }
+  100% { transform: translateX(0%); }
+}
+
+@keyframes dsfScrollRightToLeft {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-33.33%); }
+}
+
+/* DOMAIN ITEMS */
+.dsf-domain-item {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 800;
+  color: #64748b; /* Darkened slate for better visibility */
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 1rem;
+  transition: color 0.3s ease;
+}
+.dsf-domain-item:hover {
+  color: #6366f1;
+}
+
+/* SOLUTION ITEMS */
+.dsf-solution-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 2rem;
+  color: #94a3b8;
+  transition: all 0.3s ease;
+}
+.dsf-solution-item:hover {
+  color: #25d366;
+  transform: translateY(-5px);
+}
+.dsf-sol-icon {
+  font-size: 2.5rem;
+}
+.dsf-sol-text {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* SVG BRACES */
+.dsf-brace-container {
+  width: 100%;
+  max-width: 800px;
+  height: 60px;
+  margin: -0.5rem auto;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.dsf-brace-svg {
+  width: 100%;
+  height: 100%;
+}
+.dsf-brace-path {
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+/* CENTER COPY */
+.dsf-center-text {
+  text-align: center;
+  padding: 1rem;
+  z-index: 10;
+}
+
+.dsf-center-text h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+.dsf-highlight {
+  background: linear-gradient(135deg, #6366f1 0%, #25d366 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .dsf-brace-container {
+    height: 40px;
+  }
+}

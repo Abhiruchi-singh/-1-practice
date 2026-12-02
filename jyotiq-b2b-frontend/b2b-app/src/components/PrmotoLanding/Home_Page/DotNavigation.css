@@ -1,0 +1,85 @@
+.dot-navigation-container {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none; /* Let clicks pass through the container */
+}
+
+.dot-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  pointer-events: auto; /* Enable clicks on the dots themselves */
+  padding: 10px;
+}
+
+.dot-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  cursor: pointer;
+  padding: 4px;
+  group: dot;
+}
+
+.dot-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(148, 163, 184, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Hover effect on dot */
+.dot-wrapper:hover .dot-indicator {
+  transform: scale(1.5);
+  background-color: rgba(99, 102, 241, 0.7);
+}
+
+/* Active effect on dot */
+.dot-indicator.active {
+  transform: scale(1.5);
+  background-color: #6366f1;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+}
+
+/* Tooltip styling */
+.dot-tooltip {
+  position: absolute;
+  right: 100%;
+  margin-right: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #334155;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* Show tooltip on hover */
+.dot-wrapper:hover .dot-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Hide navigation entirely on mobile/tablet to avoid clutter */
+@media (max-width: 1024px) {
+  .dot-navigation-container {
+    display: none;
+  }
+}

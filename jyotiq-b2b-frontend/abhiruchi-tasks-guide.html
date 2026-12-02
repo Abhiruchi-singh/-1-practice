@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhiruchi — Tasks Guide (Frontend + Backend)</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:#f1f5f9;color:#1e293b}
+  .layout{display:flex;min-height:100vh}
+  nav{width:230px;background:#0f172a;color:#cbd5e1;padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}
+  nav h1{color:#fff;font-size:15px;margin-bottom:4px}
+  nav .sub{font-size:11px;color:#64748b;margin-bottom:16px}
+  nav a{display:block;color:#94a3b8;text-decoration:none;font-size:12px;padding:6px 8px;border-radius:6px;margin-bottom:2px}
+  nav a:hover{background:#1e293b;color:#fff}
+  nav .grp{color:#475569;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin:14px 0 6px}
+  main{flex:1;padding:28px;max-width:1100px}
+  .intro{background:#fff;border-radius:10px;padding:18px 20px;margin-bottom:22px;border-left:4px solid #2563eb;font-size:14px;line-height:1.7}
+  .cat-title{font-size:20px;font-weight:700;margin:30px 0 4px;color:#0f172a}
+  .cat-sub{font-size:13px;color:#64748b;margin-bottom:14px}
+  .task{background:#fff;border-radius:12px;margin-bottom:20px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .thead{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
+  .tnum{background:#0f172a;color:#fff;border-radius:6px;padding:3px 9px;font-size:12px;font-weight:700}
+  .tname{font-size:15px;font-weight:600}
+  .chip{border-radius:10px;padding:2px 9px;font-size:10px;font-weight:700;text-transform:uppercase}
+  .c-done{background:#dcfce7;color:#166534}.c-prog{background:#fef3c7;color:#92400e}.c-pend{background:#e2e8f0;color:#475569}.c-dep{background:#fee2e2;color:#991b1b}
+  .c-fe{background:#dbeafe;color:#1d4ed8}.c-be{background:#f3e8ff;color:#7e22ce}
+  .tbody{display:grid;grid-template-columns:1fr 1fr;gap:0}
+  @media(max-width:900px){.tbody{grid-template-columns:1fr}nav{display:none}}
+  .explain{padding:16px 18px;font-size:13px;line-height:1.75;border-right:1px solid #e2e8f0}
+  .explain h4{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#2563eb;margin:10px 0 4px}
+  .explain h4:first-child{margin-top:0}
+  .explain ul{margin-left:18px}
+  .mockwrap{padding:16px 18px;background:#f8fafc}
+  .mockwrap h4{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#64748b;margin-bottom:8px}
+  /* wireframe helpers */
+  .mock{background:#fff;border:1.5px dashed #94a3b8;border-radius:8px;padding:12px;font-size:12px}
+  .r{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .r:last-child{margin-bottom:0}
+  .box{background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:7px 10px}
+  .box.g{background:#f1f5f9}
+  .btn{background:#2563eb;color:#fff;border-radius:5px;padding:4px 10px;display:inline-block;font-size:11px;font-weight:600}
+  .btn.red{background:#dc2626}.btn.grn{background:#16a34a}
+  .btn.gho{background:#fff;border:1px solid #94a3b8;color:#334155;font-weight:500}
+  .bd{border-radius:9px;padding:2px 8px;font-size:10px;font-weight:700;display:inline-block}
+  .b-g{background:#dcfce7;color:#166534}.b-r{background:#fee2e2;color:#991b1b}.b-a{background:#fef3c7;color:#92400e}.b-gr{background:#e2e8f0;color:#475569}.b-b{background:#dbeafe;color:#1d4ed8}
+  .bar{height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden;flex:1}
+  .bar>div{height:100%}
+  .lb{font-size:11px;color:#64748b}
+  .grow{flex:1}
+  .dim{color:#94a3b8}
+  .tt{background:#1e293b;color:#fff;font-size:10px;border-radius:5px;padding:4px 8px}
+  .phone{border:2px solid #475569;border-radius:16px;padding:8px;width:170px;background:#fff}
+  .hl{background:#fef08a;padding:0 2px;border-radius:2px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .col{display:flex;flex-direction:column;gap:6px}
+  .ctr{text-align:center}
+  .code{font-family:Consolas,monospace;font-size:10.5px;background:#0f172a;color:#7dd3fc;border-radius:6px;padding:8px 10px;white-space:pre;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <h1>Abhiruchi — Tasks Guide</h1>
+  <div class="sub">Frontend + Backend • Visual mockups ke saath</div>
+  <div class="grp">Legend</div>
+  <a><span class="chip c-fe">FE</span> Frontend task</a>
+  <a><span class="chip c-be">BE</span> Backend task</a>
+  <a><span class="chip c-done">done</span> Complete ho gaya</a>
+  <a><span class="chip c-pend">pending</span> Banana/update baaki</a>
+  <div id="navlinks"></div>
+</nav>
+<main>
+<div class="intro">
+  <b>Yeh guide kya hai:</b> Neeche Abhiruchi ko assigned saare tasks diye hain — <b>37 Frontend</b> aur <b>13 Backend</b>.
+  Har task card mein 3 cheezein hain: <b>(1) Kya karna hai</b> — simple bhasha mein, <b>(2) Kahan karna hai</b> — file/component,
+  aur <b>(3) Mock UI</b> — right side mein dikhta hai ki screen banne ke baad kaisi dikhegi.
+  Mock UI ek <i>wireframe</i> hai (rough sketch), final design isse polished hoga.
+</div>
+<div id="root"></div>
+</main>
+</div>
+
+<script>
+const CATS = [
+ {id:'camp', name:'A. Campaign Flow — Frontend'},
+ {id:'tmpl', name:'B. Templates — Frontend'},
+ {id:'chat', name:'C. Chat / Inbox — Frontend'},
+ {id:'cont', name:'D. Contacts / CSV — Frontend'},
+ {id:'ban',  name:'E. Account Health / Ban / Compliance — Frontend'},
+ {id:'mail', name:'F. Email — Frontend'},
+ {id:'misc', name:'G. Logs, Analytics & Design System — Frontend'},
+ {id:'be',   name:'H. Backend Tasks (API / DB / Services)'},
+];
+
+const T = [
+// ================= A. CAMPAIGN =================
+{cat:'cont',num:7,type:'FE',st:'done',name:'CSV Upload Validation Summary',
+ file:'AllContacts/views/BulkUploadView.jsx (CSV upload modal)',
+ kya:'Jab user CSV se contacts upload kare, to upload hone ke baad ek <b>validation summary</b> dikhani hai — kitne phone numbers ka format galat hai, kitne duplicates mile, aur kaunse numbers "dead" hain.',
+ kyun:'Meta dead numbers par bhejne par quality rating gira deta hai. Pehle hi bata do ki list kitni saaf hai.',
+ mock:`<div class="mock"><div class="r"><b>Upload Summary — contacts.csv</b></div>
+ <div class="grid3"><div class="box ctr"><b>1,240</b><div class="lb">Valid</div></div>
+ <div class="box ctr" style="border-color:#f59e0b"><b>38</b><div class="lb">Invalid format</div></div>
+ <div class="box ctr" style="border-color:#ef4444"><b>12</b><div class="lb">Duplicates</div></div></div>
+ <div class="r" style="margin-top:8px"><span class="bd b-r">Dead number</span><span class="lb">+91 98xxxxxx01</span></div>
+ <div class="r"><span class="bd b-r">Dead number</span><span class="lb">+91 98xxxxxx44</span></div>
+ <div class="r" style="margin-top:8px"><span class="btn grn grow ctr">Import 1,240 valid contacts</span><span class="btn gho">Download error report</span></div></div>`},
+
+{cat:'camp',num:9,type:'FE',st:'done',name:'Campaign Step 1 — Sirf APPROVED Templates Selectable',
+ file:'CreateCampaign.jsx — Step 1 (template selection)',
+ kya:'Campaign wizard ke Step 1 mein jo templates <b>APPROVED nahi</b> hain (PAUSED / REJECTED / DISABLED), unhe <b>grey-out / disable</b> karna hai. Hover karne par tooltip dikhana hai — "Yeh template Meta ne pause kiya hai, isliye select nahi ho sakta."',
+ kyun:'Paused/rejected template se campaign chalane par error storm aati hai aur number ki quality kharab hoti hai.',
+ mock:`<div class="mock"><div class="r"><b>Step 1: Choose Template</b></div>
+ <div class="box r"><span class="grow">festive_offer_v2</span><span class="bd b-g">APPROVED</span><input type="radio" checked></div>
+ <div class="box r" style="opacity:.5"><span class="grow">diwali_blast</span><span class="bd b-a">PAUSED</span><input type="radio" disabled></div>
+ <div class="r" style="justify-content:flex-end"><span class="tt">⛔ Meta ne is template ko PAUSE kiya — select nahi ho sakta</span></div>
+ <div class="box r" style="opacity:.5"><span class="grow">old_promo</span><span class="bd b-r">REJECTED</span><input type="radio" disabled></div></div>`},
+
+{cat:'camp',num:10,type:'FE',st:'done',name:'Daily Messaging Limit Meter + Quota Warning',
+ file:'CreateCampaign.jsx — audience/review step',
+ kya:'Ek <b>meter/progress bar</b> dikhana hai — "Aaj ka daily limit: 742/1,000 used". Agar audience size remaining quota se zyada hai to <b>warning banner</b>: "1,500 contacts > 258 remaining — baaki kal jayenge."',
+ kyun:'Meta har number par per-day cap lagata hai (250/1K/10K/100K). Poori list ek saath bhejna = ban risk.',
+ mock:`<div class="mock"><div class="r"><span class="lb grow">Daily messaging limit</span><b>742 / 1,000</b></div>
+ <div class="r"><div class="bar"><div style="width:74%;background:#22c55e"></div></div></div>
+ <div class="box" style="background:#fef3c7;border-color:#f59e0b;margin-top:8px">⚠️ Audience <b>1,500</b> hai, par aaj sirf <b>258</b> slots bache hain. Baaki 1,242 kal automatically send honge.</div></div>`},
+
+{cat:'camp',num:11,type:'FE',st:'dep',name:'"Warm-Up Mode" Badge + Daily Cap Hint',
+ file:'Number settings + Campaign scheduling step',
+ kya:'Naya connect hua number ho to us par <b>"Warm-Up Mode Active"</b> badge dikhani hai, aur campaign scheduling mein recommended daily cap batana hai (jaise "Din 1–7: max 250/day").',
+ kyun:'Fresh number se turant bulk bhejna classic ban trigger hai. Backend #13 wale mechanism par depend karta hai.',
+ mock:`<div class="mock"><div class="r"><b>+91 98xxxxxx21</b><span class="bd b-a">🔥 Warm-Up Mode Active</span></div>
+ <div class="box g"><span class="lb">Day 4 of warm-up. Recommended cap today:</span> <b>250 msgs/day</b>
+ <div class="bar" style="margin-top:6px"><div style="width:40%;background:#f59e0b"></div></div>
+ <span class="lb">Auto-increases weekly → 500 → 1,000</span></div></div>`},
+
+{cat:'camp',num:13,type:'FE',st:'done',name:'Per-Contact Weekly Cap — Setting + Excluded Count',
+ file:'Settings page + Campaign review step',
+ kya:'Settings mein ek input: <b>"Max marketing messages per contact per week"</b>. Campaign review mein dikhana hai — "137 contacts is cap ki wajah se skip honge."',
+ kyun:'Meta khud per-user marketing limits enforce karta hai (error 131049). Apni cap pehle laga do taaki quota waste na ho.',
+ mock:`<div class="mock"><div class="box r"><span class="grow lb">Max marketing messages / contact / week</span><span class="box" style="width:50px" >3</span></div>
+ <div class="r" style="margin-top:8px"><b>Campaign Review</b></div>
+ <div class="box" style="background:#fef3c7">ℹ️ <b>137 contacts</b> excluded — weekly cap (3 msgs) already reached</div></div>`},
+
+{cat:'camp',num:18,type:'FE',st:'done',name:'Emergency Pause / Stop Campaign Button',
+ file:'Live campaign progress / Campaign Detail screen',
+ kya:'Chalte hue campaign par ek clearly visible <b>red "Emergency Pause"</b> button — click karte hi confirm popup, aur campaign turant ruk jaye.',
+ kyun:'Abhi campaign ek baar start ho gaya to end tak chalta hai — failing campaign number ki reputation burn karta rehta hai.',
+ mock:`<div class="mock"><div class="r"><b>Campaign: Diwali Blast</b><span class="bd b-g">Running</span></div>
+ <div class="r"><div class="bar"><div style="width:63%;background:#2563eb"></div></div><span class="lb">630/1000 sent</span></div>
+ <div class="r" style="margin-top:6px"><span class="btn gho">View logs</span><span class="btn red">⏸ EMERGENCY PAUSE</span></div>
+ <div class="box" style="border-color:#ef4444;margin-top:8px">❗ Confirm? Campaign turant pause ho jayega. Queued messages cancel honge. <span class="btn red" style="margin-left:6px">Yes, stop</span></div></div>`},
+
+{cat:'camp',num:24,type:'FE',st:'done',name:'Portfolio-Level Daily Limit Progress Bar',
+ file:'Campaign header / Review step',
+ kya:'Daily limit ab <b>portfolio level</b> par hai (saare numbers share karte hain) — Meta ne per-number field deprecate kar diya. Campaign header/review mein portfolio ka combined progress bar dikhana hai.',
+ kyun:'Ek number poora portfolio allowance khaa sakta hai. Combined view zaroori hai.',
+ mock:`<div class="mock"><div class="r"><span class="lb grow">Portfolio daily limit (all numbers)</span><b>1,340 / 1,000 unique users*</b></div>
+ <div class="r"><div class="bar"><div style="width:100%;background:#ef4444"></div></div></div>
+ <div class="lb">*Unique users messaged outside 24h window — shared by 3 numbers</div></div>`},
+
+{cat:'camp',num:48,type:'FE',st:'pend',name:'Manager Approval Before Campaign Send',
+ file:'Campaign flow — new approval screen + pending indicator',
+ kya:'NAYA banana hai: staff campaign launch kare to pehle <b>manager ke paas approval request</b> jaye. Campaign "Pending Approval" status mein rahe. Manager ko Approve / Reject buttons milenge.',
+ kyun:'Abhi koi bhi staff bulk campaign fire kar sakta hai — koi check nahi. Compliance ke liye approval workflow chahiye.',
+ mock:`<div class="mock"><div class="r"><b>Approval Requests</b><span class="bd b-a">2 pending</span></div>
+ <div class="box"><div class="r"><b class="grow">Diwali Blast — 5,000 contacts</b><span class="bd b-a">PENDING</span></div>
+ <div class="lb">Requested by: Riya (Agent) • Template: festive_offer_v2</div>
+ <div class="r" style="margin-top:8px"><span class="btn grn">✓ Approve</span><span class="btn red">✗ Reject</span><span class="btn gho">View details</span></div></div></div>`},
+
+{cat:'camp',num:49,type:'FE',st:'pend',name:'Drag-Drop CSV Field Mapping UI',
+ file:'Campaign audience step — new field mapping UI',
+ kya:'NAYA banana hai: user koi bhi CSV upload kare to uske columns ko hamare fields (name, phone, email…) se <b>drag-drop / dropdown se map</b> kar sake. Auto-match suggestions + preview table.',
+ kyun:'Abhi fixed-column Excel file generate karwani padti hai — bahut confusing.',
+ mock:`<div class="mock"><div class="r"><b>Map your columns</b></div>
+ <div class="grid2"><div class="box g"><b>CSV Column</b><div class="box" style="margin:4px 0">cust_name</div><div class="box" style="margin:4px 0">mobile_no</div><div class="box" style="margin:4px 0">city</div></div>
+ <div class="box"><b>Maps To</b><div class="box" style="margin:4px 0;border-color:#22c55e">Name ✓ auto</div><div class="box" style="margin:4px 0;border-color:#22c55e">Phone ✓ auto</div><div class="box" style="margin:4px 0;border-color:#f59e0b">— select field —</div></div></div>
+ <div class="lb" style="margin-top:6px">Preview: Amit | +9198… | Delhi ✓ &nbsp; <span class="btn" style="float:right">Import</span></div></div>`},
+
+{cat:'camp',num:51,type:'FE',st:'pend',name:'Failed Recipients List + Retry Button',
+ file:'Campaign Detail screen',
+ kya:'NAYA banana hai: campaign detail mein <b>"Failed recipients" tab/list</b> — kaun fail hua, kyun fail hua — aur ek <b>Retry button</b> jo sirf failed contacts par dobara bheje. Retry ke baad summary dikhana.',
+ kyun:'Abhi 50 fails ke liye poora campaign dobara banana padta hai.',
+ mock:`<div class="mock"><div class="r"><b>Failed Recipients (52)</b><span class="btn grow" style="max-width:150px;text-align:center">↻ Retry failed (52)</span></div>
+ <div class="box r"><span class="grow">+91 98xxxxxx01</span><span class="bd b-r">Dead number</span></div>
+ <div class="box r"><span class="grow">+91 98xxxxxx55</span><span class="bd b-a">24h window closed</span></div>
+ <div class="lb" style="margin-top:6px">Last retry: 44 delivered ✓ • 8 still failing</div></div>`},
+
+{cat:'camp',num:72,type:'FE',st:'pend',name:'Sticky Summary Panel — Campaign Wizard',
+ file:'CreateCampaign.jsx — all steps',
+ kya:'NAYA banana hai: wizard ke har step par <b>right side mein ek sticky summary panel</b> — ab tak kya select kiya (Audience | Template | Schedule) hamesha dikhe.',
+ kyun:'User step 5 tak pahunch kar bhool jata hai ki usne step 1 mein kya choose kiya tha.',
+ mock:`<div class="mock"><div class="r" style="align-items:stretch"><div class="box g grow"><b>Step 3: Schedule</b><div class="lb">[step content…]</div><div class="box" style="margin-top:8px">Send on: 10 Nov, 6:00 PM</div></div>
+ <div class="box" style="width:130px;border-color:#2563eb"><b>Summary</b><div class="lb">👥 Audience: 1,240</div><div class="lb">📄 festive_offer_v2</div><div class="lb">⏰ 10 Nov 6PM</div></div></div></div>`},
+
+// ================= B. TEMPLATES =================
+{cat:'tmpl',num:8,type:'FE',st:'done',name:'PAUSED / DISABLED Badges in Template Library',
+ file:'TemplateStatus.jsx / TemplatePage.jsx',
+ kya:'Template Library mein sirf APPROVED/REJECTED nahi — <b>PAUSED aur DISABLED badges</b> bhi dikhane hain, aur aise templates campaign selection mein disabled rahenge.',
+ kyun:'Meta low-quality templates pause karta hai; hum unhe campaign mein bhejte rehte the.',
+ mock:`<div class="mock"><div class="grid3">
+ <div class="box"><b>welcome_v1</b><div><span class="bd b-g">APPROVED</span></div></div>
+ <div class="box" style="opacity:.6"><b>promo_2</b><div><span class="bd b-a">PAUSED</span></div></div>
+ <div class="box" style="opacity:.6"><b>offer_9</b><div><span class="bd b-r">DISABLED</span></div></div></div></div>`},
+
+{cat:'tmpl',num:43,type:'FE',st:'done',name:'Rejected Template — Edit + Resubmit + History',
+ file:'Template Library — rejected template card/detail',
+ kya:'Rejected template ko <b>edit karke resubmit</b> karne ka flow banana hai — version history ke saath. Pehle rejection matlab scratch se naya banana padta tha.',
+ kyun:'Usability — chhoti si mistake par poora template dobara banana padta tha.',
+ mock:`<div class="mock"><div class="box"><div class="r"><b class="grow">diwali_blast</b><span class="bd b-r">REJECTED</span></div>
+ <div class="lb">Reason: "Promotion mein misleading claim"</div>
+ <div class="r" style="margin-top:8px"><span class="btn">✏️ Edit</span><span class="btn grn">↻ Resubmit</span></div>
+ <div class="lb" style="margin-top:6px">History: v3 rejected • v2 rejected • v1 approved</div></div></div>`},
+
+{cat:'tmpl',num:74,type:'FE',st:'pend',name:'Template Card — CTA Hierarchy Fix',
+ file:'TemplatePage.jsx — template cards',
+ kya:'UPDATE: Template card par ek hi <b>primary "Use template" button</b> hoga. Preview/Edit secondary (outline) honge. <b>Delete overflow menu (⋮) ke andar</b> jayega with confirmation.',
+ kyun:'Abhi View/Review/Delete sab same weight ke hain — destructive action bahut prominent hai.',
+ mock:`<div class="mock"><div class="box"><div class="r"><b class="grow">festive_offer_v2</b><span>⋮</span></div>
+ <div class="lb">Marketing • Hindi • Last used 2d ago</div>
+ <div class="r" style="margin-top:8px"><span class="btn grow ctr">Use template</span><span class="btn gho">Preview</span></div>
+ <div class="box g" style="margin-top:6px">⋮ menu → Edit • Duplicate • <span style="color:#dc2626">Delete (confirm)</span></div></div></div>`},
+
+// ================= C. CHAT / INBOX =================
+{cat:'chat',num:55,type:'FE',st:'done',name:'Mobile-Responsive Inbox',
+ file:'ClientChat — chat list + thread',
+ kya:'UPDATE: Chat list aur thread ka <b>mobile layout</b> — compact contact list, mobile navigation, swipe actions (archive/delete). Advisors mostly phone use karte hain.',
+ kyun:'Abhi inbox desktop-oriented hai, phone par unusable.',
+ mock:`<div class="mock"><div class="r" style="justify-content:center"><div class="phone">
+ <div class="lb">← Chats</div>
+ <div class="box" style="margin:6px 0"><b>Amit Kumar</b><div class="lb">Ok sir, done ✓✓</div></div>
+ <div class="box" style="margin:6px 0"><b>Priya S.</b><div class="lb">← swipe: Archive</div></div>
+ <div class="box" style="margin:6px 0"><b>Rahul V.</b><div class="lb">Kal aata hoon</div></div>
+ <div class="lb ctr">— bottom nav: Chats | Campaigns —</div></div></div></div>`},
+
+{cat:'chat',num:56,type:'FE',st:'done',name:'Block / Unblock Contact in Chat',
+ file:'ClientChat header',
+ kya:'Chat mein <b>Block/Unblock action</b> + confirmation popup + blocked indicator. Backend API se linked (BE #56 done).',
+ kyun:'"Blocked" sirf ek label tha — koi real flow nahi tha.',
+ mock:`<div class="mock"><div class="r"><b class="grow">Amit Kumar</b><span class="btn gho">⋮ Block</span></div>
+ <div class="box" style="border-color:#ef4444">🚫 Block Amit? Is number par koi message nahi jayega. <span class="btn red" style="margin-left:6px">Confirm Block</span></div>
+ <div class="r" style="margin-top:6px"><span class="bd b-r">BLOCKED</span><span class="lb">messaging restricted</span><span class="btn gho">Unblock</span></div></div>`},
+
+{cat:'chat',num:59,type:'FE',st:'done',name:'Tags + Notes Widget in Chat Sidebar',
+ file:'ContactInfoPanel.jsx (chat sidebar)',
+ kya:'Chat ke side panel mein contact ke <b>tags aur notes</b> dikhane hain — realtime update ke saath.',
+ kyun:'Tags Contact List mein to hain par chat view mein nahi dikhte.',
+ mock:`<div class="mock"><div class="box"><b>Contact Info</b>
+ <div class="r" style="margin-top:6px"><span class="bd b-b">VIP</span><span class="bd b-b">Repeat customer</span><span class="bd b-gr">+ add tag</span></div>
+ <div class="lb" style="margin:6px 0 2px">Notes</div>
+ <div class="box g">"Diwali pe discount promise kiya — Riya"</div>
+ <div class="box g">"Complaint resolved 28 Oct"</div></div></div>`},
+
+{cat:'chat',num:64,type:'FE',st:'done',name:'Search Inside Conversation',
+ file:'ClientChat — search bar + results panel',
+ kya:'Chat window ke andar <b>search bar</b> — keyword likho to results panel mein matches dikhen <b>highlight</b> ke saath, aur click par us message par jump ho.',
+ kyun:'Purana message dhundne ke liye endless scroll karna padta hai.',
+ mock:`<div class="mock"><div class="r"><span class="box g grow">🔍 Search "refund"</span><span class="lb">3 results ↑↓</span></div>
+ <div class="box g lb">12 Oct — "…mujhe <span class="hl">refund</span> chahiye tha"</div>
+ <div class="box g lb">14 Oct — "<span class="hl">Refund</span> process ho gaya sir"</div>
+ <div class="box r"><span class="grow">Amit: ok sir, <span class="hl">refund</span> done ✓</span><span class="lb dim">today</span></div></div>`},
+
+{cat:'chat',num:'65',type:'FE',st:'done',name:'Business Hours + Away Auto-Reply Settings',
+ file:'Settings — new Business Hours section',
+ kya:'NAYA UI: <b>business hours configure</b> karne ka screen (Mon–Sun, open/close time) + <b>away message</b> likhne ka field + status indicator.',
+ kyun:'Raat ko message karne wale clients ko lagta hai ignore ho rahe hain.',
+ mock:`<div class="mock"><div class="box"><b>Business Hours</b>
+ <div class="r lb"><span class="grow">Mon–Fri</span>9:00 AM – 7:00 PM</div>
+ <div class="r lb"><span class="grow">Saturday</span>10:00 AM – 4:00 PM</div>
+ <div class="r lb"><span class="grow">Sunday</span><span class="bd b-r">Closed</span></div></div>
+ <div class="box" style="margin-top:8px"><b>Away message</b><div class="box g" style="margin-top:4px">"Namaste! Abhi hamare business hours khatam ho gaye. Kal 9 AM reply milega."</div>
+ <div class="r" style="margin-top:6px"><span class="bd b-a">● Away mode</span><span class="lb">auto-reply ON</span></div></div></div>`},
+
+{cat:'chat',num:66,type:'FE',st:'pend',name:'Role-Based Inbox Views',
+ file:'ClientChat — inbox filtering by role',
+ kya:'UPDATE: Agent ko sirf <b>apne assigned chats</b> dikhenge; Manager ko team ke saare chats. Filters/permissions UI accordingly restricted.',
+ kyun:'Abhi koi bhi agent kisi bhi client ka chat dekh sakta hai — privacy issue.',
+ mock:`<div class="mock"><div class="r"><b>Inbox</b><span class="bd b-b">View: My chats only</span></div>
+ <div class="lb">Logged in as: Riya (Agent)</div>
+ <div class="box" style="margin:6px 0"><b>Amit Kumar</b> <span class="bd b-gr">assigned to me</span></div>
+ <div class="box" style="margin:6px 0"><b>Priya S.</b> <span class="bd b-gr">assigned to me</span></div>
+ <div class="lb dim">Other agents' chats hidden 🔒</div></div>`},
+
+{cat:'chat',num:67,type:'FE',st:'done',name:'Chat Transfer Modal + History',
+ file:'ClientChat header — transfer action',
+ kya:'Chat ko colleague ko <b>transfer</b> karne ka modal — member picker, note likhne ka option, aur chat info panel mein <b>transfer history timeline</b>. Notification bhi jayegi.',
+ kyun:'Assignment hai par transfer ka koi record/flow nahi tha.',
+ mock:`<div class="mock"><div class="box"><b>Transfer chat to…</b>
+ <div class="box g" style="margin:6px 0">🔍 Search member…</div>
+ <div class="box r" style="margin:4px 0"><span class="grow">👤 Mayank (Online)</span><input type="radio" checked></div>
+ <div class="box r" style="margin:4px 0"><span class="grow">👤 Radha (Away)</span><input type="radio"></div>
+ <div class="box g" style="margin:6px 0">Note: "Client Hindi mein baat karna chahta hai"</div>
+ <div class="r"><span class="btn grow ctr">Transfer</span></div>
+ <div class="lb">History: Riya → Mayank (2 Nov) • Mayank → Radha (today)</div></div></div>`},
+
+{cat:'chat',num:68,type:'FE',st:'pend',name:'Auto Routing Rules UI',
+ file:'Settings / Assignment — new Routing Rules screen',
+ kya:'NAYA banana hai: <b>routing rules</b> ka admin UI — "Hindi chats → Priya", "Booking queries → Sales team". Rules list + add/edit + fallback assignment.',
+ kyun:'Chats manually assign hote hain; language/service ke hisaab se auto-route nahi hota.',
+ mock:`<div class="mock"><div class="r"><b>Routing Rules</b><span class="btn">+ New rule</span></div>
+ <div class="box r"><span class="lb grow">IF language = <b>Hindi</b></span><span class="lb">→ assign to <b>Priya</b></span><span class="btn gho">Edit</span></div>
+ <div class="box r"><span class="lb grow">IF topic = <b>Booking</b></span><span class="lb">→ assign to <b>Sales queue</b></span><span class="btn gho">Edit</span></div>
+ <div class="box r g"><span class="lb grow">Fallback (no rule matched)</span><span class="lb">→ Round-robin team</span></div></div>`},
+
+// ================= E. HEALTH / BAN =================
+{cat:'ban',num:14,type:'FE',st:'done',name:'Analytics — Alag Sent / Delivered / Failed Cards',
+ file:'Campaign Analytics screen',
+ kya:'UPDATE: Ek hi "Sent" number ki jagah <b>3 alag cards</b> — Sent, Delivered, aur Failed/Undelivered — taaki real failure rate dikhe.',
+ kyun:'Abhi failed sends bhi SENT mein count hote the — fake success dikhata tha.',
+ mock:`<div class="mock"><div class="grid3">
+ <div class="box ctr"><div class="lb">Sent</div><b style="font-size:18px">1,000</b></div>
+ <div class="box ctr" style="border-color:#22c55e"><div class="lb">Delivered</div><b style="font-size:18px;color:#16a34a">934</b></div>
+ <div class="box ctr" style="border-color:#ef4444"><div class="lb">Failed</div><b style="font-size:18px;color:#dc2626">66</b></div></div>
+ <div class="lb" style="margin-top:6px">Real failure rate: 6.6%</div></div>`},
+
+{cat:'ban',num:27,type:'FE',st:'pend',name:'Account Status Banner — Restriction Detail',
+ file:'Dashboard / top banner area',
+ kya:'NAYA: Agar Meta ne account/number restrict kiya ho to top par <b>banner</b> — exact restriction type, expiry date, aur <b>Meta Business Support Home ka deep-link button</b>.',
+ kyun:'Abhi sirf generic "banned" dikhta hai — kisko effect hua (WABA ya number), kya karna hai — kuch pata nahi.',
+ mock:`<div class="mock"><div class="box" style="border-color:#ef4444;background:#fef2f2">
+ <div class="r"><b class="grow" style="color:#991b1b">⚠️ WhatsApp Number Restricted</b><span class="bd b-r">ACTIVE</span></div>
+ <div class="lb">Type: Messaging restriction • Number: +91 98xxxxxx21</div>
+ <div class="lb">Expires: 12 Nov 2026 • Reason provided by Meta</div>
+ <div class="r" style="margin-top:8px"><span class="btn">Open Meta Business Support Home →</span><span class="btn gho">View details</span></div></div></div>`},
+
+{cat:'ban',num:29,type:'FE',st:'pend',name:'Ban Appeal Assistant UI',
+ file:'New screen — Appeal Assistant (Account Health section)',
+ kya:'NAYA banana hai — poora appeal workflow UI: (1) <b>appeal checklist</b>, (2) <b>evidence export button</b> (consent records, cleaned-list report), (3) <b>case tracking log</b> — kab submit hua, Meta reference #, decision. Kabhi bhi reinstatement ka promise nahi dikhana.',
+ kyun:'Ban hone par merchant ko pata hi nahi hota kya submit karna hai. Appeals Meta Business Support Home mein manually hoti hain.',
+ mock:`<div class="mock"><div class="box"><b>🛠 Ban Appeal Assistant — Case #AP-014</b>
+ <div class="col" style="margin:8px 0">
+ <div class="r lb">✅ Consent records exported</div>
+ <div class="r lb">✅ Cleaned-list report attached</div>
+ <div class="r lb">⬜ Write "what went wrong" note</div>
+ <div class="r lb">⬜ Submit in Business Support Home</div></div>
+ <div class="r"><span class="btn">📥 Export evidence pack (CSV/PDF)</span><span class="btn gho">Open Support Home →</span></div>
+ <div class="box g" style="margin-top:8px"><b>Case log</b><div class="lb">3 Nov — Submitted, Ref# 88213 • Waiting (24–48h)</div></div></div></div>`},
+
+{cat:'ban',num:32,type:'FE',st:'done',name:'Readable Error Reasons in Failure Logs',
+ file:'Campaign failure logs / message logs',
+ kya:'Raw Meta error codes ko <b>human-readable reasons</b> mein translate karna hai: 131026 → "Dead number", 131049 → "User capped", 131047 → "24h window closed", 368 → "Spam flag".',
+ kyun:'Logs mein sirf codes the — merchant samajh hi nahi pata fail kyun hua.',
+ mock:`<div class="mock"><div class="r"><b>Failure log</b></div>
+ <div class="box r"><span class="grow">+91 98…01</span><span class="bd b-r">Dead number</span><span class="lb dim">131026</span></div>
+ <div class="box r"><span class="grow">+91 98…55</span><span class="bd b-a">User capped</span><span class="lb dim">131049</span></div>
+ <div class="box r"><span class="grow">+91 98…77</span><span class="bd b-b">24h window closed</span><span class="lb dim">131047</span></div></div>`},
+
+{cat:'ban',num:36,type:'FE',st:'pend',name:'Webhook Health Badge — Channel Settings',
+ file:'WhatsApp Channel Settings',
+ kya:'Settings mein ek <b>"Webhook Health: Active / Inactive"</b> badge. Inactive ho to warning + re-subscribe hint.',
+ kyun:'Agar onboarding mein webhook subscribe nahi hua to ban/restriction events milte hi nahi — hum bhejte rehte hain.',
+ mock:`<div class="mock"><div class="box"><b>WhatsApp Channel</b>
+ <div class="r" style="margin-top:6px"><span class="lb grow">Webhook health</span><span class="bd b-g">● Active</span></div>
+ <div class="r"><span class="lb grow">Last event received</span><span class="lb">2 min ago</span></div>
+ <div class="lb" style="margin-top:6px">Inactive ho to: "⚠️ Re-subscribe required" dikhana</div></div></div>`},
+
+{cat:'ban',num:45,type:'FE',st:'pend',name:'WhatsApp Account Health Dashboard',
+ file:'New / existing dashboard — Health section',
+ kya:'NAYA: ek health dashboard — <b>quality rating indicator</b> (Green/Yellow/Red), <b>daily limit meter</b>, warning banners, aur account insight cards. Backend API (#45) in-progress hai.',
+ kyun:'Abhi sirf ek quality badge hai; limits, tier, restrictions kahin nahi dikhte.',
+ mock:`<div class="mock"><div class="grid3">
+ <div class="box ctr"><div class="lb">Quality rating</div><b style="color:#16a34a;font-size:16px">🟢 GREEN</b></div>
+ <div class="box ctr"><div class="lb">Daily limit</div><b>742/1,000</b><div class="bar" style="margin-top:4px"><div style="width:74%;background:#22c55e"></div></div></div>
+ <div class="box ctr"><div class="lb">Restrictions</div><b style="color:#16a34a">None</b></div></div>
+ <div class="box" style="margin-top:8px;background:#fef3c7">⚠️ Template "promo_2" paused — quality drop risk</div></div>`},
+
+// ================= F. EMAIL =================
+{cat:'mail',num:77,type:'FE',st:'pend',name:'Email Designer — Drawer + Undo/Redo',
+ file:'EmailTemplateVisualEditor.jsx',
+ kya:'UPDATE: <b>Canvas center mein</b> rakho, advanced settings ko <b>right drawer</b> mein move karo (tab ke peeche), aur <b>undo/redo buttons</b> add karo.',
+ kyun:'Editor ek saath controls + preview + settings dikhata hai — bahut dense. Autosave hai par undo nahi.',
+ mock:`<div class="mock"><div class="r"><span class="btn gho">↶ Undo</span><span class="btn gho">↷ Redo</span><span class="grow"></span><span class="btn gho">⚙ Settings ▶</span></div>
+ <div class="r" style="align-items:stretch"><div class="box g grow ctr" style="min-height:60px">📧 Email canvas<br><span class="lb">(clean editing area)</span></div>
+ <div class="box" style="width:110px"><b>Settings drawer</b><div class="lb">Font • Colors • Padding (opens on demand)</div></div></div></div>`},
+
+{cat:'mail',num:78,type:'FE',st:'pend',name:'Email Campaign Stepper — Completion Checkmarks',
+ file:'EmailCampaignStepper.jsx',
+ kya:'UPDATE: Har step par <b>checkmark tabhi dikhe jab required fields valid hon</b>. Incomplete step par inline hint — "Subject line missing".',
+ kyun:'User ko pata hi nahi chalta step complete hua ya nahi.',
+ mock:`<div class="mock"><div class="r"><span class="bd b-g">✓</span><span class="grow lb">1. Content</span><span class="bd b-g">✓</span><span class="grow lb">2. Recipients</span><span class="bd b-a">!</span><span class="grow lb">3. Review</span></div>
+ <div class="box" style="background:#fef3c7">⚠️ Step 2 incomplete — <b>audience not selected</b></div></div>`},
+
+// ================= G. MISC =================
+{cat:'misc',num:79,type:'FE',st:'pend',name:'Campaign Logs Table — Simplify',
+ file:'WhatsAppLogs / MessageLogs',
+ kya:'UPDATE: Table mein sirf <b>Recipient | Campaign | Status | Sent At | Actions</b> rakho. Technical/error fields ko <b>"View details"</b> expand ke peeche daalo.',
+ kyun:'Bohot saare columns ek saath — scan karna mushkil, especially small screens par.',
+ mock:`<div class="mock"><div class="box r"><b class="lb grow">Recipient</b><b class="lb grow">Status</b><b class="lb">Actions</b></div>
+ <div class="box r"><span class="grow">+91 98…01</span><span class="bd b-g grow">Delivered</span><span class="lb">▸ details</span></div>
+ <div class="box r"><span class="grow">+91 98…55</span><span class="bd b-r grow">Failed</span><span class="lb">▾ details</span></div>
+ <div class="box g lb" style="margin-left:12px">Error: Dead number (131026) • wamid: AB12… • Retried 0x</div></div>`},
+
+{cat:'misc',num:81,type:'FE',st:'pend',name:'Funnel Widget — Sent → Revenue',
+ file:'AdvancedAnalytics',
+ kya:'NAYA: ek <b>funnel widget</b> — Sent → Delivered → Engaged → Conversion → <b>Revenue influenced</b>. Campaign ka business impact dikhana hai.',
+ kyun:'Abhi sirf delivery/read rates hain — booking/revenue impact nahi dikhta. Backend: analytics aggregation API (radha krishna).',
+ mock:`<div class="mock"><div class="r"><b>Campaign Funnel</b></div>
+ <div class="box r"><span class="lb" style="width:80px">Sent</span><div class="bar"><div style="width:100%;background:#94a3b8"></div></div><b>1,000</b></div>
+ <div class="box r"><span class="lb" style="width:80px">Delivered</span><div class="bar"><div style="width:93%;background:#60a5fa"></div></div><b>934</b></div>
+ <div class="box r"><span class="lb" style="width:80px">Engaged</span><div class="bar"><div style="width:41%;background:#34d399"></div></div><b>412</b></div>
+ <div class="box r"><span class="lb" style="width:80px">Bookings</span><div class="bar"><div style="width:12%;background:#f59e0b"></div></div><b>118</b></div>
+ <div class="box r" style="border-color:#16a34a"><span class="lb" style="width:80px">Revenue</span><b style="color:#16a34a">₹84,200 influenced</b></div></div>`},
+
+{cat:'misc',num:82,type:'FE',st:'pend',name:'Lead Search — Estimate + Cost Preview',
+ file:'GetNewContacts form',
+ kya:'Search run karne se pehle <b>estimate dikhana</b>: filters ke hisaab se kitne contacts milenge aur kitne credits lagenge. Sample input + radius display.',
+ kyun:'Abhi user blindly search karta hai — result/cost ka koi idea nahi.',
+ mock:`<div class="mock"><div class="box"><b>Find New Contacts</b>
+ <div class="lb" style="margin:6px 0">Category: Salon • City: Delhi • Radius: 10 km</div>
+ <div class="box" style="background:#eff6ff;border-color:#2563eb">
+ <div class="r"><span class="lb grow">Estimated results</span><b>~340 contacts</b></div>
+ <div class="r"><span class="lb grow">Credit cost</span><b>340 credits</b></div></div>
+ <div class="r" style="margin-top:8px"><span class="btn grow ctr">Run search</span></div></div></div>`},
+
+{cat:'misc',num:84,type:'FE',st:'pend',name:'Actionable Error Component',
+ file:'Shared error component (ui/) — reused everywhere',
+ kya:'NAYA reusable component: error ho to sirf "Failed, try again" nahi — <b>kya fail hua, kyun, aur kya karein</b> teeno dikhana + support path. #32 ke readable errors reuse honge.',
+ kyun:'Generic errors user ko stuck chhod dete hain.',
+ mock:`<div class="mock"><div class="box" style="border-color:#ef4444;background:#fef2f2">
+ <b style="color:#991b1b">Campaign send nahi hua</b>
+ <div class="lb" style="margin:4px 0">Reason: Template "promo_2" Meta ne PAUSE kiya hai.</div>
+ <div class="r"><span class="btn">APPROVED template choose karo →</span><span class="btn gho">Support</span></div></div></div>`},
+
+{cat:'misc',num:85,type:'FE',st:'pend',name:'Global Search — Cmd+K Command Palette',
+ file:'App-wide — new command palette component',
+ kya:'NAYA: <b>Ctrl/Cmd+K palette</b> — customers, campaigns, templates, conversations, bookings sab mein ek search. Results grouped dikhane hain.',
+ kyun:'Abhi har cheez ke liye module-by-module navigate karna padta hai. Backend: unified search API (abhiruchi).',
+ mock:`<div class="mock"><div class="box"><div class="box g r">🔍 <span class="lb">"diwali"</span> <span class="lb dim grow" style="text-align:right">Ctrl+K</span></div>
+ <div class="lb" style="margin:6px 0 2px"><b>CAMPAIGNS</b></div>
+ <div class="box r">📣 Diwali Blast — 5,000 contacts</div>
+ <div class="lb" style="margin:6px 0 2px"><b>TEMPLATES</b></div>
+ <div class="box r">📄 diwali_offer_v2 — APPROVED</div>
+ <div class="lb" style="margin:6px 0 2px"><b>CUSTOMERS</b></div>
+ <div class="box r">👤 Diwali Prasad — +91 98…</div></div></div>`},
+
+{cat:'misc',num:87,type:'FE',st:'pend',name:'Responsive Layouts — CRM/Campaigns/Analytics',
+ file:'All operational screens',
+ kya:'UPDATE: Laptop/tablet par <b>secondary columns drawers mein collapse</b> hongi; dense tables small screens par <b>cards</b> ban jayenge.',
+ kyun:'Abhi sab desktop-first hai — chhoti screen par unusable.',
+ mock:`<div class="mock"><div class="grid2">
+ <div class="box"><b>Desktop</b><div class="box g" style="margin-top:4px">table: 7 columns side-by-side</div></div>
+ <div class="box"><b>Tablet/Mobile</b><div class="box g" style="margin-top:4px">same row → card + "▾ more"</div>
+ <div class="box" style="margin-top:4px">filters → ☰ drawer</div></div></div></div>`},
+
+{cat:'misc',num:88,type:'FE',st:'pend',name:'Design System — Visual Hierarchy',
+ file:'Global styles / ui components',
+ kya:'UPDATE: Spacing, section titles, card padding standardize karo; <b>ek button system</b> — filled=primary, outline=secondary, text=tertiary, destructive sirf menu ke andar.',
+ kyun:'Har card bordered hai, sab equal important lagta hai — koi hierarchy nahi.',
+ mock:`<div class="mock"><div class="r"><span class="btn">Primary (filled)</span><span class="btn gho">Secondary</span><span style="color:#2563eb;font-size:11px;font-weight:600">Tertiary link</span><span class="bd b-r">Delete → only in ⋮ menu</span></div>
+ <div class="box"><b>Section title (consistent)</b><div class="box g" style="margin-top:4px">Card — same padding, same radius, one accent color</div></div></div>`},
+
+// ================= H. BACKEND =================
+{cat:'be',num:18,type:'BE',st:'done',name:'Auto-Pause Campaign on Failure-Rate Threshold',
+ file:'Campaign send service / cron',
+ kya:'Send loop mein failure rate track karo — threshold cross hote hi <b>campaign auto-pause</b> + merchant ko notification. (Note: threshold value par doubt tha — confirm karna.)',
+ kyun:'Failing campaign end tak chalta hai aur number ki reputation burn karta hai.',
+ mock:`<div class="code">while sending:
+  fail_rate = failed / sent
+  if fail_rate > THRESHOLD:     // e.g. 10%
+     pause(campaign)
+     notify(merchant, "auto-paused")</div>`},
+
+{cat:'be',num:19,type:'BE',st:'done',name:'Unique Constraint on wa_message_id',
+ file:'Inbound webhook handlers (all paths)',
+ kya:'Har inbound Meta message ke <b>wa_message_id par unique constraint</b> — Meta retries dobara process na hon.',
+ kyun:'Retry re-processing se chatbot duplicate auto-replies bhejta tha → users spam report karte the.',
+ mock:`<div class="code">INSERT INTO messages (wa_message_id, ...)
+ON CONFLICT (wa_message_id) DO NOTHING;
+-- duplicate webhook retry = silently skipped</div>`},
+
+{cat:'be',num:32,type:'BE',st:'done',name:'Meta Error-Code Classification Map',
+ file:'Send service / error handler',
+ kya:'Meta error codes ka <b>map banana hai</b>: permanent (131026 dead number → suppress), transient (retry with backoff), account-level (368 spam → pause + alert).',
+ kyun:'Abhi sab errors sirf log hote hain aur campaign hammer karta rehta hai.',
+ mock:`<div class="code">131026 → PERMANENT → suppress contact
+131047 → WINDOW   → skip, don't retry
+131049 → USER_CAP → skip till next week
+130429 → RATE     → retry + backoff
+368    → ACCOUNT  → pause + alert</div>`},
+
+{cat:'be',num:43,type:'BE',st:'done',name:'Template Versioning + Clone + Resubmit API',
+ file:'Template module APIs',
+ kya:'Rejected template ke liye <b>version history + clone + resubmit</b> endpoints. Rejection reason bhi store hota hai.',
+ kyun:'FE task #43 isi API par chalta hai.',
+ mock:`<div class="code">POST /templates/:id/clone
+POST /templates/:id/resubmit
+GET  /templates/:id/versions
+-- stores meta_rejection_reason per version</div>`},
+
+{cat:'be',num:45,type:'BE',st:'prog',name:'Account Health Aggregation API',
+ file:'New health API endpoint',
+ kya:'Ek endpoint jo <b>quality rating + messaging limit + restriction state</b> ek saath return kare — health dashboard (#45 FE) isko consume karega. Depends on #1, #29, #30.',
+ kyun:'Abhi ye data alag-alag jagah pada hai; dashboard ko ek view chahiye.',
+ mock:`<div class="code">GET /api/whatsapp/health
+→ { quality: "GREEN",
+    daily_limit: {used:742, max:1000},
+    tier: "TIER_1K",
+    restrictions: [],
+    webhook_status: "active" }</div>`},
+
+{cat:'be',num:56,type:'BE',st:'done',name:'Block / Unblock API + Blocked Table',
+ file:'Contact module + messaging service',
+ kya:'<b>blocked_contacts table</b> + block/unblock endpoints + send gate mein check + audit log.',
+ kyun:'Blocked sirf label tha — ab send pipeline ise enforce karta hai.',
+ mock:`<div class="code">POST /contacts/:id/block
+POST /contacts/:id/unblock
+send_gate(contact): if contact.blocked → reject</div>`},
+
+{cat:'be',num:59,type:'BE',st:'done',name:'Contact-Detail API — Tags + Notes',
+ file:'Contact detail endpoint',
+ kya:'Contact detail API ko extend kiya — ab <b>tags aur notes aggregate</b> karke return karta hai (chat sidebar #59 FE ke liye).',
+ mock:`<div class="code">GET /contacts/:id/detail
+→ { ...contact, tags:[...], notes:[...] }</div>`},
+
+{cat:'be',num:64,type:'BE',st:'pend',name:'Full-Text Message Search API',
+ file:'Chat module — search endpoint + indexing',
+ kya:'Messages par <b>full-text search API</b> + search index — chat ke andar keyword search (#64 FE) isko use karega.',
+ mock:`<div class="code">GET /chats/:id/search?q=refund
+→ [{ msg_id, snippet: "…<b>refund</b>…", ts }]</div>`},
+
+{cat:'be',num:65,type:'BE',st:'pend',name:'Business Hours + Auto-Reply Service',
+ file:'New tables + scheduler/rules engine',
+ kya:'<b>business_hours table</b> + auto-reply service — message aaye aur hours ke bahar ho to away message auto-send. FE #65 settings isko configure karti hai.',
+ mock:`<div class="code">tbl_business_hours (tenant, day, open, close)
+onInbound(): if outside hours && !away_sent_today
+   → send away_message, mark sent</div>`},
+
+{cat:'be',num:67,type:'BE',st:'pend',name:'Chat Transfer API + History Table',
+ file:'Chat module + notification service',
+ kya:'<b>Transfer API + transfer_history table</b> — chat assignee change + record + colleague ko notification. FE #67 modal isko call karta hai.',
+ mock:`<div class="code">POST /chats/:id/transfer {to_user, note}
+tbl_chat_transfers (chat, from, to, note, ts)
+→ notify(to_user)</div>`},
+
+{cat:'be',num:68,type:'BE',st:'pend',name:'Routing Rules Engine',
+ file:'Assignment module',
+ kya:'<b>routing_rules table + engine</b> — naya chat aaye to rules evaluate karke auto-assign (language/service ke hisaab se) + fallback. FE #68 UI isko manage karti hai.',
+ mock:`<div class="code">tbl_routing_rules (cond, assign_to, priority)
+onNewChat(): match rules → assign
+else → fallback round-robin</div>`},
+
+{cat:'be',num:82,type:'BE',st:'pend',name:'Lead Search Estimate / Preview API',
+ file:'Lead/contacts search service',
+ kya:'Filters dene par <b>estimated count + credit cost</b> return karne wala endpoint — bina actual search chalaye. FE #82 preview box isko call karega.',
+ mock:`<div class="code">POST /leads/estimate {category, city, radius}
+→ { est_count: 340, credit_cost: 340 }</div>`},
+
+{cat:'be',num:85,type:'BE',st:'pend',name:'Unified Search API',
+ file:'New search service across modules',
+ kya:'Ek <b>unified search endpoint</b> — contacts, campaigns, templates, conversations, bookings sab mein search, grouped results. Cmd+K palette (#85 FE) isko hit karega.',
+ mock:`<div class="code">GET /search?q=diwali
+→ { campaigns:[...], templates:[...],
+    customers:[...], chats:[...] }</div>`},
+];
+
+// render
+const stMap={done:['c-done','DONE'],pend:['c-pend','PENDING'],prog:['c-prog','IN-PROGRESS'],dep:['c-dep','DEPENDENCY']};
+const root=document.getElementById('root'), nav=document.getElementById('navlinks');
+CATS.forEach(c=>{
+  const items=T.filter(t=>t.cat===c.id && !t.hideInNav);
+  if(!items.length)return;
+  nav.innerHTML+=`<div class="grp">${c.name}</div>`+items.map(t=>`<a href="#t${c.id}${t.num}">#${t.num} ${t.name}</a>`).join('');
+  root.innerHTML+=`<div class="cat-title">${c.name}</div>`+
+   items.map(t=>{
+     const s=stMap[t.st]||stMap.pend;
+     return `<div class="task" id="t${c.id}${t.num}">
+      <div class="thead"><span class="tnum">#${t.num}</span><span class="tname">${t.name}</span>
+      <span class="chip ${t.type==='FE'?'c-fe':'c-be'}">${t.type==='FE'?'Frontend':'Backend'}</span>
+      <span class="chip ${s[0]}">${s[1]}</span></div>
+      <div class="tbody"><div class="explain">
+        <h4>Kya karna hai</h4><p>${t.kya}</p>
+        <h4>Kahan</h4><p>${t.file||'—'}</p>
+        ${t.kyun?`<h4>Kyun (problem aaj)</h4><p>${t.kyun}</p>`:''}
+      </div>
+      <div class="mockwrap"><h4>${t.type==='FE'?'Mock UI — aisa dikhega':'Flow / API sketch'}</h4>${t.mock}</div>
+      </div></div>`;
+   }).join('');
+});
+</script>
+</body>
+</html>

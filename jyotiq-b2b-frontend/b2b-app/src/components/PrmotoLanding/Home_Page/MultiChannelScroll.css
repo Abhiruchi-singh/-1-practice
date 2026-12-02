@@ -1,0 +1,964 @@
+/* Master Scroll Container */
+.multichannel-scroll-container {
+  height: 1000vh; /* 4 phases, 250vh each roughly */
+  position: relative;
+  width: 100%;
+}
+
+.multichannel-sticky-wrapper {
+  position: sticky;
+  top: 96px; /* Navbar + Strip height */
+  height: calc(100vh - 96px); /* Remaining space */
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* Perspective for any 3D transforms if needed later */
+  perspective: 1000px;
+}
+
+/* Base Phone Frame (Shared by all 4 phones) */
+.mc-phone-frame {
+  position: absolute;
+  width: 290px;
+  height: 590px;
+  border-radius: 40px;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.25),
+    0 0 0 10px #1a1a1a, /* Internal bezel */
+    0 0 0 14px #2c2c2c; /* Outer casing */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  z-index: 10;
+}
+
+/* Hardware Notch */
+.mc-phone-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 25px;
+  background-color: #1a1a1a;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.mc-phone-speaker {
+  width: 40px;
+  height: 4px;
+  background-color: #333;
+  border-radius: 2px;
+}
+
+.mc-phone-camera {
+  width: 8px;
+  height: 8px;
+  background-color: #0a0a0a;
+  border-radius: 50%;
+  border: 1px solid #333;
+}
+
+/* =========================================
+   THEME 1: WHATSAPP
+   ========================================= */
+
+.wa-theme {
+  background-color: #efeae2; /* WA chat bg color */
+}
+
+/* WhatsApp Doodle Background Pattern */
+.wa-theme::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10,10 Q20,20 10,30 T10,50' stroke='%23000000' stroke-width='1' fill='none' opacity='0.05'/%3E%3Ccircle cx='80' cy='20' r='5' stroke='%23000000' stroke-width='1' fill='none' opacity='0.05'/%3E%3Cpath d='M70,80 L90,80 L80,95 Z' stroke='%23000000' stroke-width='1' fill='none' opacity='0.05'/%3E%3Cpath d='M30,80 C30,70 50,70 50,80 S70,90 70,80' stroke='%23000000' stroke-width='1' fill='none' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 100px 100px;
+  background-repeat: repeat;
+  opacity: 0.8;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.wa-chat-header {
+  height: 85px;
+  background-color: #008069;
+  display: flex;
+  align-items: center;
+  padding: 30px 15px 10px;
+  color: white;
+  z-index: 20;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.wa-avatar {
+  width: 36px;
+  height: 36px;
+  background-color: #ccc;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #333;
+  margin-right: 12px;
+}
+
+.wa-header-info {
+  flex-grow: 1;
+}
+
+.wa-header-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.wa-header-status {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.wa-header-icons {
+  display: flex;
+  gap: 16px;
+  font-size: 16px;
+}
+
+.wa-chat-body {
+  flex-grow: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 2;
+  overflow: hidden; 
+}
+
+.wa-scroll-area {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 60px;
+  transform: translateY(0);
+}
+
+.wa-date-badge {
+  text-align: center;
+  background-color: #f0f2f5;
+  color: #54656f;
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  align-self: center;
+  margin: 10px 0;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+}
+
+.wa-bubble {
+  max-width: 85%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  position: relative;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+}
+
+.wa-outgoing {
+  background-color: #d9fdd3;
+  align-self: flex-end;
+  border-top-right-radius: 0;
+}
+
+.wa-outgoing::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -8px;
+  width: 0;
+  height: 0;
+  border-top: 10px solid #d9fdd3;
+  border-right: 10px solid transparent;
+}
+
+.wa-incoming {
+  background-color: #ffffff;
+  align-self: flex-start;
+  border-top-left-radius: 0;
+}
+
+.wa-incoming::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -8px;
+  width: 0;
+  height: 0;
+  border-top: 10px solid #ffffff;
+  border-left: 10px solid transparent;
+}
+
+.wa-campaign-img {
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.wa-image-caption {
+  margin: 0 0 4px 0;
+  color: #111b21;
+}
+
+.wa-message-meta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.wa-timestamp {
+  font-size: 10px;
+  color: #667781;
+  float: right;
+  margin-left: 8px;
+  margin-top: 4px;
+}
+
+.wa-read-receipt {
+  color: #53bdeb;
+  font-size: 14px;
+}
+
+.wa-time-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.wa-time-option {
+  background-color: #ffffff;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  color: #0ea5e9;
+  font-weight: 500;
+  text-align: center;
+  font-size: 14px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+
+/* =========================================
+   THEME 2: SMS (Powder White & Blue)
+   ========================================= */
+
+.sms-theme {
+  background-color: #f8f9fa; /* Powder white background */
+}
+
+.sms-chat-header {
+  height: 85px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e5e5ea;
+  display: flex;
+  align-items: center;
+  padding: 35px 15px 10px;
+  z-index: 20;
+}
+
+.sms-back-icon {
+  color: #007aff;
+  font-size: 20px;
+  margin-right: 10px;
+}
+
+.sms-avatar {
+  width: 30px;
+  height: 30px;
+  background-color: #8e8e93;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+}
+
+.sms-avatar-text {
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sms-header-info {
+  flex-grow: 1;
+  text-align: center;
+  padding-right: 70px; /* offset back icon + avatar for center alignment */
+}
+
+.sms-header-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #000;
+}
+
+.sms-chat-body {
+  flex-grow: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 2;
+}
+
+.sms-date-badge {
+  text-align: center;
+  color: #8e8e93;
+  font-size: 11px;
+  font-weight: 500;
+  margin: 10px 0 15px 0;
+}
+
+.sms-bubble {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 20px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.sms-incoming {
+  background-color: #e9e9eb;
+  color: #000;
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.sms-outgoing {
+  background-color: #007aff;
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+
+/* =========================================
+   THEME 3: INSTAGRAM REELS (Dark Mode)
+   ========================================= */
+
+.ig-reels-theme {
+  background-color: #000;
+  overflow: hidden;
+}
+
+.ig-reels-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 2;
+  border-radius: inherit;
+}
+
+.ig-reels-scroll-container {
+  width: 100%;
+  height: 200%; /* 2 ads, so 200% height */
+  display: flex;
+  flex-direction: column;
+}
+
+.ig-reel-item {
+  width: 100%;
+  height: 50%; /* Each ad takes 50% of the scroll container (which is 1 full phone height) */
+  position: relative;
+}
+
+.ig-ad-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #2b5876, #4e4376);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ig-ad-text {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* REEL OVERLAYS (Buttons and Text) */
+.ig-reel-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 40%);
+  display: flex;
+  align-items: flex-end;
+  padding: 20px 15px;
+  box-sizing: border-box;
+}
+
+.ig-reel-info {
+  flex: 1;
+  color: #fff;
+  padding-right: 20px;
+  margin-bottom: 20px;
+}
+
+.ig-reel-user {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.ig-reel-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #fff;
+  background-image: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  margin-right: 10px;
+}
+
+.ig-reel-username {
+  font-weight: 600;
+  font-size: 14px;
+  margin-right: 10px;
+}
+
+.ig-reel-follow {
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+.ig-reel-caption {
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0 0 10px 0;
+}
+
+.ig-reel-audio {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+}
+
+.ig-audio-icon {
+  margin-right: 6px;
+  font-size: 14px;
+}
+
+.ig-reel-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.ig-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+}
+
+.ig-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.ig-action-text {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* =========================================
+   THEME 4: EMAIL
+   ========================================= */
+.email-theme {
+  background-color: #ffffff;
+}
+
+/* =========================================
+   MOBILE CORNERS & RESPONSIVE
+   ========================================= */
+.mc-mobile-corners {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .multichannel-scroll-container {
+    height: 600vh;
+  }
+
+  .multichannel-sticky-wrapper {
+    top: 0;
+    height: 100vh;
+  }
+
+  .mc-phone-frame {
+    width: 380px;
+    height: 770px;
+    /* ensure it scales down if screen is extremely small */
+    max-width: 95vw;
+    max-height: 88vh;
+  }
+
+  .mc-desktop-floating-logo,
+  .mc-desktop-floating-text {
+    display: none !important;
+  }
+
+  .mc-mobile-corners {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  .mc-mobile-corner-top-right,
+  .mc-mobile-corner-bottom-left {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+
+  /* Logo in Top Right */
+  .mc-mobile-corner-top-right {
+    top: -100px;
+    right: -100px;
+    transform: rotate(45deg);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 20px;
+  }
+
+  /* Text in Bottom Left */
+  .mc-mobile-corner-bottom-left {
+    bottom: -100px;
+    left: -100px;
+    transform: rotate(45deg);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 15px;
+  }
+
+  .mc-mobile-corner-icon {
+    font-size: 32px;
+    color: white;
+    /* Counter rotate so the icon is upright. 
+       Parent is rotated +45deg, so we counter rotate -45deg. */
+    transform: rotate(-45deg);
+  }
+
+  .mc-mobile-corner-text {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.2;
+    max-width: 120px;
+    /* For Bottom-Left, the top edge of the square forms the visible diagonal.
+       Text placed there is automatically rotated parallel to the diagonal. */
+  }
+}
+
+/* =========================================
+   PHONE 4: EMAIL (GMAIL UI)
+   ========================================= */
+
+.gmail-app-ui {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  color: #333;
+  font-family: 'Roboto', 'Helvetica', sans-serif;
+  overflow: hidden;
+  border-radius: 35px;
+}
+
+.gmail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 16px 16px 16px; /* Top padding to clear notch */
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.gmail-back-icon {
+  font-size: 1.2rem;
+  color: #5f6368;
+}
+
+.gmail-actions {
+  display: flex;
+  gap: 16px;
+  color: #5f6368;
+  font-size: 1.2rem;
+}
+
+.gmail-scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 30px;
+}
+
+.gmail-scroll-area::-webkit-scrollbar {
+  width: 0px;
+}
+
+.gmail-subject-section {
+  padding: 16px;
+}
+
+.gmail-subject {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0 0 8px 0;
+  color: #202124;
+  line-height: 1.3;
+}
+
+.gmail-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  background-color: #f1f3f4;
+  color: #5f6368;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.gmail-sender-section {
+  display: flex;
+  align-items: center;
+  padding: 0 16px 16px 16px;
+}
+
+.gmail-sender-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #f59e0b;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-right: 12px;
+}
+
+.gmail-sender-info {
+  flex: 1;
+}
+
+.gmail-sender-name {
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #202124;
+  display: flex;
+  justify-content: space-between;
+}
+
+.gmail-sender-time {
+  font-size: 0.75rem;
+  color: #5f6368;
+  font-weight: normal;
+}
+
+.gmail-sender-to {
+  font-size: 0.8rem;
+  color: #5f6368;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.gmail-email-body {
+  padding: 0 16px;
+}
+
+/* =========================================
+   JYOTIQ EMAIL TEMPLATE CONTENT
+   ========================================= */
+
+.jyotiq-email-template {
+  background-color: #fffaf0; /* Light warm background from the image */
+  border-radius: 12px;
+  border: 1px solid #fde68a;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.jy-email-header {
+  background-color: #f59e0b; /* Orange header */
+  padding: 20px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.jy-email-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.jy-email-header p {
+  margin: 4px 0 0 0;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.jy-email-content {
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.jy-welcome-title {
+  font-size: 1.4rem;
+  color: #1f2937;
+  margin: 0 0 16px 0;
+}
+
+.jy-highlight {
+  color: #d97706;
+}
+
+.jy-highlight-small {
+  color: #d97706;
+  font-weight: bold;
+}
+
+.jy-text-main {
+  font-size: 0.9rem;
+  color: #4b5563;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.jy-card {
+  background-color: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.jy-card-title {
+  color: #d97706;
+  font-size: 1.2rem;
+  margin: 0 0 12px 0;
+  font-weight: bold;
+}
+
+.jy-card-text {
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.jy-text-sub {
+  font-size: 0.85rem;
+  color: #6b7280;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.jy-download-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+}
+
+.jy-app-icon-placeholder {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #000, #333);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f59e0b;
+  font-weight: bold;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.jy-download-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.jy-card-text-small {
+  font-size: 0.85rem;
+  color: #4b5563;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.jy-btn-google-play {
+  background-color: #f59e0b;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(245, 158, 11, 0.3);
+  width: 140px;
+}
+
+.btn-small-text {
+  font-size: 0.55rem;
+  letter-spacing: 0.05em;
+}
+
+.btn-large-text {
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.jy-explore-title {
+  font-size: 0.95rem;
+  color: #4b5563;
+  margin: 32px 0 16px 0;
+}
+
+.jy-karmeq-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.jy-karmeq-logo {
+  width: 70px;
+  height: 70px;
+  background-color: #fef08a;
+  border: 2px solid #84cc16;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #7c2d12;
+  font-weight: bold;
+}
+
+.jy-karmeq-text {
+  font-size: 0.85rem;
+  color: #4b5563;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.jy-btn-karmeq {
+  background-color: #ea580c;
+  box-shadow: 0 4px 6px rgba(234, 88, 12, 0.3);
+}
+
+.jy-social-section h4 {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin: 0 0 12px 0;
+}
+
+.jy-social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.jy-social-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 1.2rem;
+}
+
+.jy-ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+.jy-yt { background-color: #ff0000; }
+.jy-fb { background-color: #1877f2; }
+
+
+/* ========================================== */
+/* AI CALLING STYLES                          */
+/* ========================================== */
+
+@keyframes pulse-wave {
+  0% { height: 4px; }
+  50% { height: 16px; }
+  100% { height: 4px; }
+}
+
+.ai-theme .wa-chat-header {
+  border-bottom: 1px solid #1e293b;
+}
+
+.ai-desktop-chat-container {
+  padding: 1rem;
+}
+
+.ai-chat-bubble {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  font-size: clamp(0.85rem, 1.2vw, 1rem);
+  line-height: 1.4;
+}
+
+.ai-success-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}

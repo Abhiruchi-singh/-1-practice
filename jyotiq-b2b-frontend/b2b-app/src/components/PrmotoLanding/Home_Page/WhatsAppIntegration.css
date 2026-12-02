@@ -1,0 +1,377 @@
+/* ===================== WHATSAPP INTEGRATION SECTION ===================== */
+.whatsapp-integration {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  padding: 2rem 1.5rem 3.5rem 1.5rem; /* Slightly more bottom padding for gap below */
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.whatsapp-integration::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 70% 50%, rgba(99, 102, 241, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.whatsapp-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+/* ===================== CONTENT SIDE ===================== */
+.whatsapp-content {
+  padding-right: 2rem;
+  text-align: left;
+  align-self: center;
+}
+
+.whatsapp-title {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #0a1628;
+  margin-bottom: 1rem;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #0076c0 0%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.whatsapp-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #475569;
+  margin-bottom: 1.5rem;
+  max-width: 500px;
+}
+
+.whatsapp-features {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  color: #0a1628;
+  font-weight: 500;
+}
+
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #6366f1 0%, #0076c0 100%);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ===================== VISUAL SIDE ===================== */
+.whatsapp-visual {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  position: relative;
+  padding-top: 2rem;
+}
+
+.circular-graphic {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: auto;
+  pointer-events: none;
+}
+
+/* Center WhatsApp Logo (Now GrovIT) */
+.center-icon {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, #6366f1 0%, #0076c0 100%);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 15px 50px rgba(99, 102, 241, 0.4), 0 5px 15px rgba(99, 102, 241, 0.3);
+  z-index: 10;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  animation: float-center 3s ease-in-out infinite;
+}
+
+@keyframes float-center {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.whatsapp-logo {
+  width: 55px;
+  height: 55px;
+  color: #ffffff;
+}
+
+/* Orbit Ring */
+.orbit-ring {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border: 2px dashed rgba(99, 102, 241, 0.2);
+  border-radius: 50%;
+  animation: rotate 30s linear infinite;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.03) 0%, transparent 70%);
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Orbit Icons */
+.icons-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.orbit-icon {
+  position: absolute;
+  z-index: 5;
+  transform-origin: center center;
+}
+
+.icon-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+  min-width: auto;
+  min-height: auto;
+  justify-content: center;
+  position: relative;
+}
+
+.icon-emoji {
+  font-size: 1.8rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 0.6rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  border: 2px solid rgba(99, 102, 241, 0.25);
+  transition: all 0.4s ease;
+}
+
+.icon-label {
+  position: absolute;
+  top: 100%;
+  margin-top: 8px;
+  display: block;
+  font-size: 0.75rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 3px 10px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  white-space: nowrap;
+}
+
+/* Connection Lines */
+.connection-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.connection-line {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.3), rgba(99, 102, 241, 0.1));
+  transform-origin: left center;
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+/* ===================== RESPONSIVE DESIGN ===================== */
+@media (max-width: 1024px) {
+  .whatsapp-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+  }
+
+  .whatsapp-content {
+    padding-right: 0;
+  }
+
+  .whatsapp-description {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .whatsapp-features {
+    align-items: flex-start;
+  }
+
+  .circular-graphic {
+    width: 320px;
+    height: 320px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .orbit-ring {
+    width: 240px;
+    height: 240px;
+  }
+
+  .icon-emoji {
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .whatsapp-integration {
+    padding: 1rem 1rem 1rem 1rem; /* Reduced bottom padding from 4rem */
+  }
+
+  .whatsapp-container {
+    text-align: left;
+    gap: 0.5rem; /* Further reduced to tighten space around orbit */
+  }
+
+  .whatsapp-content {
+    text-align: left;
+  }
+
+  .whatsapp-title {
+    font-size: 1.5rem;
+  }
+
+  .whatsapp-description {
+    font-size: 0.95rem;
+  }
+
+  .whatsapp-features {
+    align-items: flex-start;
+  }
+
+  .circular-graphic {
+    width: 300px;
+    height: 300px; /* Reduced from 360px */
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .orbit-ring {
+    width: 300px;
+    height: 300px;
+  }
+
+  .center-icon {
+    width: 85px;
+    height: 85px;
+  }
+
+  .whatsapp-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .icon-emoji {
+    font-size: 1.6rem;
+    width: 46px;
+    height: 46px;
+  }
+}
+
+@media (max-width: 480px) {
+  .whatsapp-integration {
+    padding: 0.5rem 1rem 4.5rem 1rem;
+  }
+
+  .whatsapp-container {
+    text-align: left;
+  }
+
+  .whatsapp-content {
+    text-align: left;
+  }
+
+  .whatsapp-features {
+    align-items: flex-start;
+  }
+
+  .circular-graphic {
+    width: 280px;
+    height: 280px; /* Reduced from 320px */
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .orbit-ring {
+    width: 250px;
+    height: 250px;
+  }
+
+  .center-icon {
+    width: 75px;
+    height: 75px;
+  }
+
+  .whatsapp-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .icon-emoji {
+    font-size: 1.4rem;
+    width: 40px;
+    height: 40px;
+  }
+}

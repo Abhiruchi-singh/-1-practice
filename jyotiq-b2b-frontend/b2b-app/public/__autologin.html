@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Logging in…</title></head>
+<body style="font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;background:#f0f2f5">
+<div id="msg" style="font-size:15px;color:#333">Logging in as support@grovit.ai…</div>
+<script>
+(async () => {
+  const msg = (t) => { document.getElementById('msg').textContent = t; };
+  try {
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'support@grovit.ai', password: 'Grovit@45674!' }),
+    });
+    const data = await res.json();
+    if (data.responseCode !== '00') throw new Error(data.responseMessage || 'Login failed');
+
+    const token = data.data.accessToken;
+    sessionStorage.setItem('accessToken', token);
+    sessionStorage.setItem('user', JSON.stringify(data.data.user));
+    if (data.data.user?.karmeq_id) sessionStorage.setItem('karmeq_id', data.data.user.karmeq_id);
+
+    msg('Loading business profile…');
+    const tRes = await fetch('/api/tenants/my', { headers: { Authorization: `Bearer ${token}` } });
+    const tData = await tRes.json();
+    if (tData.responseCode === '00' && tData.data) {
+      const businessInfo = Array.isArray(tData.data) ? tData.data[0] : tData.data;
+      if (businessInfo?.id) {
+        sessionStorage.setItem('business', JSON.stringify(businessInfo));
+        msg('Loading entitlements…');
+        const eRes = await fetch(`/api/entitlements/tenants/${businessInfo.id}/effective`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        const eData = await eRes.json();
+        if (eData.responseCode === '00') {
+          sessionStorage.setItem('entitlements', JSON.stringify(eData.data.entitlements || []));
+        } else if (eData.responseCode === '04') {
+          sessionStorage.setItem('entitlements', JSON.stringify([]));
+          sessionStorage.setItem('subscriptionStatus', 'INACTIVE');
+        }
+      }
+    }
+    msg('Done — redirecting…');
+    window.location.replace('/');
+  } catch (err) {
+    msg('Login failed: ' + err.message);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --brand-color: #2563eb;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    *, *::before, *::after {
+      box-sizing: inherit;
+    }
+
+    #chat-container {
+      display: flex;
+      flex-direction: column;
+      width: 100vw;
+      height: 100vh;
+      background-color: #ffffff;
+    }
+
+    /* Header */
+    #chat-header {
+      height: 56px;
+      flex-shrink: 0;
+      background-color: var(--brand-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      color: #ffffff;
+    }
+    .header-icon {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+    .header-icon:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    .header-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+    .header-icons-right {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Messages */
+    #chat-messages {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .message-wrapper {
+      display: flex;
+      width: 100%;
+      align-items: flex-end;
+    }
+    .message-wrapper.visitor {
+      justify-content: flex-end;
+    }
+    .message-wrapper.bot {
+      justify-content: flex-start;
+    }
+
+    .bot-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #e2e8f0;
+      margin-right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      margin-bottom: 2px;
+    }
+    .bot-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .message-bubble {
+      max-width: 75%;
+      padding: 10px 14px;
+      border-radius: 6px;
+      line-height: 1.4;
+      word-wrap: break-word;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .message-bubble.visitor {
+      background-color: #f1f1f1;
+      color: #1a1a1a;
+      border-bottom-right-radius: 2px;
+    }
+
+    .message-bubble.bot {
+      background-color: var(--brand-color);
+      color: #ffffff;
+      border-bottom-left-radius: 2px;
+    }
+
+    /* Suggested Messages */
+    #suggested-messages {
+      padding: 8px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .suggested-btn {
+      background-color: #ffffff;
+      border: 1px solid var(--brand-color);
+      color: var(--brand-color);
+      border-radius: 16px;
+      padding: 6px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .suggested-btn:hover {
+      background-color: var(--brand-color);
+      color: #ffffff;
+    }
+
+    /* Footer Branding */
+    #chat-footer-branding {
+      text-align: center;
+      font-size: 11px;
+      color: #888;
+      padding: 10px;
+      border-top: 1px solid #f1f1f1;
+    }
+    #chat-footer-branding strong {
+      color: #333;
+    }
+    .lightning-icon {
+      color: var(--brand-color);
+      font-weight: bold;
+    }
+
+    /* Input area */
+    #chat-input-bar {
+      height: 56px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      background-color: #ffffff;
+      border-top: 1px solid #f1f1f1;
+    }
+
+    #chat-input {
+      flex-grow: 1;
+      border: none;
+      height: 100%;
+      font-size: 13px;
+      outline: none;
+      color: #333;
+    }
+    #chat-input::placeholder {
+      color: #999;
+    }
+
+    .input-icons {
+      display: flex;
+      gap: 8px;
+      color: #999;
+    }
+    .input-icon {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    .input-icon:hover {
+      color: #333;
+      background-color: #f1f1f1;
+    }
+    .input-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Typing Indicator */
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 12px 16px;
+    }
+
+    .typing-indicator span {
+      width: 6px;
+      height: 6px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      animation: pulse 1.2s infinite ease-in-out both;
+    }
+
+    .typing-indicator span:nth-child(1) {
+      animation-delay: -0.32s;
+    }
+    .typing-indicator span:nth-child(2) {
+      animation-delay: -0.16s;
+    }
+
+    @keyframes pulse {
+      0%, 80%, 100% {
+        transform: scale(0);
+        opacity: 0.5;
+      }
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+  <title>Chat Support</title>
+</head>
+<body>
+  <div id="chat-container">
+
+    <div id="chat-header">
+      <div class="header-icon" id="header-back">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </div>
+      <div class="header-icons-right">
+        <div class="header-icon" id="header-menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </div>
+        <div class="header-icon" id="header-close">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="chat-messages">
+      <!-- Typing indicator hidden by default -->
+      <div class="message-wrapper bot" id="typing-indicator-wrapper" style="display:none">
+        <div class="bot-avatar">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Support&backgroundColor=e2e8f0" alt="Avatar" />
+        </div>
+        <div class="message-bubble bot typing-indicator" id="typing-indicator">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+      <!-- Messages injected here by chat.js -->
+    </div>
+
+    <!-- Suggested Messages -->
+    <div id="suggested-messages">
+      <button class="suggested-btn">I have a question</button>
+      <button class="suggested-btn">Tell me more</button>
+      <button class="suggested-btn">Kaise ho?</button>
+    </div>
+
+    <!-- Footer Branding -->
+    <div id="chat-footer-branding">
+      <span class="lightning-icon">⚡</span> Add free <strong>live chat</strong> to your site
+    </div>
+
+    <div id="chat-input-bar">
+      <input
+        type="text"
+        id="chat-input"
+        placeholder="Type here and press enter.."
+        autocomplete="off"
+      />
+      <div class="input-icons">
+        <div class="input-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+        </div>
+        <div class="input-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+        </div>
+        <div class="input-icon">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="/chat-ui/chat.js"></script>
+</body>
+</html>

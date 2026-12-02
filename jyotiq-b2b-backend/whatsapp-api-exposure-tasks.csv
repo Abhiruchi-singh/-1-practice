@@ -1,0 +1,178 @@
+#,Purpose,Task,Problem Today,How to Fix,Backend Start Date,Backend End Date,Time (Hrs),Dependency
+1,API Contract,"Define platform API contract: base path /api/v1/*,
+canonical response envelope, real HTTP status codes,
+error-code catalog, Idempotency-Key and
+X-Correlation-Id headers, pagination rules","Two inconsistent envelopes today; marketing
+endpoints return HTTP 200 even on failure","Write the contract document first; every
+endpoint below must conform to it",19-Oct-26,19-Oct-26,2,None
+2,Platform Auth,"Finalize tenancy/auth model: platform-level API key
+that passes tenant_id per request vs per-tenant keys","No service-account or API-key concept
+exists in Grovit",Decision doc; this drives tasks 3-4,19-Oct-26,19-Oct-26,1,None
+3,Platform Auth,"Create platform_api_keys table + admin CRUD:
+create/revoke/rotate keys, store SHA-256 hash only,
+scopes, expiry, per-key rate limit",No API key storage or management exists,New table + /api/admin/platform-keys endpoints,19-Oct-26,20-Oct-26,2,None
+4,Platform Auth,"Build requireApiKey + requireScope middleware:
+key lookup, scope enforcement, tenant binding,
+populate req.tenantId, reject suspended tenants","Only user JWT middleware exists
+(main + marketing)","New middleware in src/middlewares/ mirroring
+auth.middleware.js pattern",20-Oct-26,20-Oct-26,1,None
+5,Messaging Core,"Create comm_requests unified log table: channel,
+tenant_id, idempotency_key (unique), status,
+provider IDs, error, cost, timestamps","WhatsApp has wa_api_messages; SMS/email/calls
+log nothing queryable","One table across all 4 channels; per-channel
+detail tables where needed",20-Oct-26,20-Oct-26,2,None
+6,Messaging Core,"Idempotency middleware: dedupe on
+Idempotency-Key header, return stored
+response on retry",Retries could double-send messages,Middleware + unique constraint from task 5,21-Oct-26,21-Oct-26,1,None
+7,WhatsApp API,"POST /v1/whatsapp/messages (text + template),
+GET /v1/whatsapp/templates,
+GET /v1/whatsapp/messages/{id} under API-key auth","Clean whatsappApi.js exists but sits behind
+user JWT on old mount","Thin wrapper over whatsappApi.js service;
+persist to comm_requests",21-Oct-26,21-Oct-26,2,None
+8,Provisioning,"POST /v1/tenants: create one Grovit tenant
+per distributor, store external_id
+(core platform distributor_id), return tenant_id","No API to create tenants; onboarding a
+distributor is manual DB work","Admin-scoped endpoint; add tenants.external_id
+column + unique index; idempotent create
+(same external_id returns existing tenant)",21-Oct-26,22-Oct-26,2,Tasks 3-4
+9,WhatsApp Onboarding,"POST /v1/tenants/{id}/senders: register WABA
+creds (waba_id, phone_number_id, access_token)
+per distributor; GET senders + health","Creds only saved via legacy
+MarketingAccountController (userid + appId +
+waba + phone + token); no platform-driven
+onboarding","Wrap credential save; validate token against
+Meta phone_numbers endpoint; mark sender
+ACTIVE; store per tenant",22-Oct-26,22-Oct-26,3,Task 8
+10,Billing Bridge,"PUT /v1/tenants/{id}/access: core platform
+pushes {status: ACTIVE/SUSPENDED, quota_limit,
+period_ends_at}; tenant_access table + audit log","No concept of externally-granted access;
+only Razorpay-driven subscriptions exist","Core platform calls on subscribe/renew/cancel/
+non-payment; one access row per tenant;
+every change audited",23-Oct-26,23-Oct-26,2,"Tasks 4, 8"
+11,Enforcement,"Send-time gate: access ACTIVE + sender
+ACTIVE + quota remaining before any Meta call;
+remove auto-trial + grant-all fallbacks
+on API path","requireEntitlement auto-starts trials;
+rbac_clients fallback grants all modules —
+both bypass the new access check","Single access-check service used by /v1 send
+endpoints; canonical errors ACCESS_DENIED /
+QUOTA_EXCEEDED / SENDER_INACTIVE",23-Oct-26,23-Oct-26,2,Task 10; billing tasks 34-35
+12,WhatsApp API,"Document/media send: POST /v1/whatsapp/messages
+supports document/image templates + media
+upload to Meta","Current send covers text + template only;
+report sharing requires PDFs/images","Meta media upload + template document-header
+support; store media ref in wa_api_messages content",24-Oct-26,24-Oct-26,2,Task 7
+13,Correlation,"external_ref passthrough: accept client_ref/
+distributor_ref on send; store in comm_requests;
+echo in GET status + webhook events","No field carries the finance platform's
+IDs end-to-end; they can't correlate
+sends/replies to their records","Column on comm_requests; pass-through in
+canonical envelope + all emitted events",24-Oct-26,24-Oct-26,1,"Tasks 5, 28"
+14,Compliance,"POST /v1/contacts upsert (phone, name,
+opt_in_at, opt_in_source) + automatic opt-out
+on STOP keywords in inbound","No opt-in tracking exists; Meta requires
+consent proof; finance comms are regulated","Contacts table per tenant (phone unique,
+consent fields, opt_out flag); inbound
+webhook sets opt_out on STOP",24-Oct-26,26-Oct-26,2,"Tasks 30, 8"
+15,Compliance,Block sends to opted-out contacts,"Nothing stops a send to a number that
+replied STOP; Meta can ban the sender for it","opt_out check inside send gate; canonical
+error CONTACT_OPTED_OUT; reconsent via
+contacts upsert",26-Oct-26,26-Oct-26,1,Task 14
+16,WhatsApp API,"Template management: POST /v1/whatsapp/templates
+submits for Meta approval per sender; GET
+returns approval status","Only GET templates planned; every new
+message pattern needs an approved
+template per WABA","Wrap Meta template-create API per sender creds;
+template status already arrives via
+account_update webhook — persist + expose",TBD,TBD,3,Task 9
+17,Reliability,"Sender-level Meta limits: per-sender
+messaging tier cap, quality rating tracking,
+template pause mapped to canonical errors
+(THROTTLED, QUALITY_PAUSED)","Each phone number has Meta tier limits
+(250→1K→10K→100K daily conversations);
+pauses are silent today","Track quality_rating + tier per sender row;
+fail fast with mapped errors; surface in
+GET senders health",26-Oct-26,26-Oct-26,1,"Tasks 9, 24"
+18,Inbound,"Inbound routing with distributor context:
+message.inbound event + conversations API
+carry tenant_id, sender phone_number_id,
+external_ref","Inbound exists for WhatsApp but without
+the mapping the finance platform can't
+tell which distributor got a reply","Include tenant_id + sender + client refs in
+inbound webhook payload and
+GET /v1/conversations",26-Oct-26,26-Oct-26,1,"Tasks 29-30, 13"
+19,Billing Bridge,"GET /v1/usage?tenant_id=&period=:
+per-distributor sent/delivered/failed counts
+(per channel, per sender) for
+core-platform billing","Metering is internal-only; the consumer
+has no way to see usage to bill their
+own distributors","Aggregate usage_events/comm_requests by
+tenant+period; return counts + optional
+cost; cache daily rollups",TBD,TBD,3,"Tasks 31, 10"
+20,SMS API,"POST /v1/sms/messages: DLT template + variables,
+single + bulk send, canonical errors","Only legacy MarketingSmsController
+(userid in body, HTTP 200 on failure)","New clean service wrapping smsServices.js;
+normalize Airtel errors; persist to comm_requests",TBD,TBD,3,None
+21,SMS API,"Investigate and wire Airtel DLR (delivery report)
+ingestion for SMS status updates","Unknown whether Airtel DLR callbacks are
+configured; SMS may stall at sent status","Check Airtel DLR support; add signed
+callback endpoint if available",TBD,TBD,2,None
+22,Email API,"POST /v1/email/messages: raw mode
+(to/subject/html) and template+variables mode","email.service.js does not persist sends;
+only marketing email API exists","Wrap EmailService + marketing email service;
+persist every send to comm_requests",TBD,TBD,3,None
+23,Status API,"GET /v1/messages/{id} + GET /v1/messages:
+unified status/history across all channels",Each channel logs differently or not at all,"Query comm_requests; filter by
+channel/status/date range",TBD,TBD,2,None
+24,Status API,"Normalize status lifecycle enum
+(queued/accepted/sent/delivered/read/failed)
+and map provider-specific statuses","Meta statuses, Airtel DLRs, SMTP results,
+TeleCMI events all differ","Mapping layer per channel writing canonical
+enum to comm_requests",TBD,TBD,1,None
+25,AI Calling API,"POST /v1/calls initiate, GET /v1/calls/{id} status,
+GET transcript + recording, POST /{id}/cancel",Voice integration not yet merged into Grovit,"Build on voice integration tasks from previous
+plan; same auth/idempotency/comm_requests pattern",TBD,TBD,3,None
+26,AI Calling API,"Inbound call-status webhook
+(TeleCMI/voice worker to Grovit)
+updating comm_requests","req.rawBody only captured for
+/api/whatsapp/webhook path","Extend app.js raw-body verify hook; copy
+WhatsApp HMAC signature pattern",TBD,TBD,1,None
+27,Webhooks,"PUT/GET/DELETE /v1/webhooks: platform registers
+callback URL + subscribed event types;
+signing secret shown once","Callback registration exists per-tenant
+for WhatsApp only","Generalize whatsappCallbacks.registerCallback
+to platform level",TBD,TBD,2,None
+28,Webhooks,"Signed event delivery: X-Grovit-Signature HMAC
++ timestamp, canonical envelope
+{event.id, event.type, tenant_id, data}, retry with
+backoff, webhook_deliveries log + replay endpoint","webhook-dispatcher.js exists for
+catalog domain only","Reuse dispatcher pattern; per-event retry queue;
+delivery log table",TBD,TBD,3,None
+29,Webhooks,"Define + emit event catalog:
+message.sent/delivered/read/failed, sms.*, email.*,
+call.started/answered/completed/failed,
+call.transcript.ready, message.inbound",No defined platform event types,"Emit events from each channel service at
+every status transition",TBD,TBD,2,None
+30,Inbound,"Expose inbound messages:
+GET /v1/conversations/{id}/replies +
+message.inbound webhook event",Inbound handling exists only for WhatsApp,"Reuse existing getReplies; decide if Airtel
+SMS inbound (MO) is in scope",TBD,TBD,1,None
+31,Quota/Billing,"Per-API-key rate limit + per-tenant usage metering
+(usage_events per WhatsApp msg, SMS, email,
+call minute); optional requireEntitlement on sends","usage_counters/usage_events/requireUsageLimit
+infra exists but not wired to sends","Hook metering into each channel service
+before provider call",TBD,TBD,2,None
+32,Security,"Hardening pass: remove hardcoded secrets
+(VERIFY_TOKEN, CHAAFO_API_KEY, PAYMENT_API_AUTH
+literals in MarketingWhatsappController), tighten
+CORS allowlist, optional per-key IP allowlist","Secrets committed in controllers; CORS
+reflects any origin","Move secrets to env; CORS allowlist config;
+IP allowlist column on platform_api_keys",TBD,TBD,2,None
+33,Docs,"OpenAPI 3 spec + consumer-facing integration
+guide + Postman collection for the core
+platform team",No consumer-facing API documentation exists,"Author PLATFORM_API_SPEC.md alongside
+GROVIT_BACKEND_SPEC.md",TBD,TBD,2,None
+34,Testing,"Contract tests per endpoint (Jest + supertest
+already set up), webhook signature tests,
+idempotency tests; create sandbox/UAT keys
+for platform team",Sparse test coverage today,Extend existing test setup,TBD,TBD,2,None

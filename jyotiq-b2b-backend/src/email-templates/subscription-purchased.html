@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Subscription Purchased</title>
+  <meta charset="UTF-8">
+</head>
+<body style="font-family: Arial, sans-serif; color: #333;">
+  <table width="100%" cellspacing="0" cellpadding="0" style="max-width: 600px; margin: 0 auto; background: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;">
+    <tr>
+      <td style="padding: 20px;">
+        <h2 style="margin-bottom: 16px;">Subscription confirmation</h2>
+        <p>Hello {{tenantName}},</p>
+        <p>Thank you for purchasing the following plan:</p>
+        <table width="100%" style="margin: 16px 0; border: 1px solid #ddd;">
+          <tr>
+            <td style="padding: 8px;"><strong>Plan</strong></td>
+            <td style="padding: 8px;">{{planName}}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px;"><strong>Amount</strong></td>
+            <td style="padding: 8px;">{{amount}}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px;"><strong>Invoice</strong></td>
+            <td style="padding: 8px;">{{invoiceNumber}}</td>
+          </tr>
+        </table>
+        <p>
+          <a href="{{invoiceUrl}}" style="display: inline-block; padding: 10px 16px; background: #0066cc; color: #fff; text-decoration: none; border-radius: 4px;">
+            View invoice
+          </a>
+        </p>
+        <p>Your services are now active and you can use them immediately.</p>
+        <p style="margin-top: 24px; font-size: 12px; color: #777;">
+          &copy; {{year}} Jyotiq B2B. All rights reserved.
+        </p>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

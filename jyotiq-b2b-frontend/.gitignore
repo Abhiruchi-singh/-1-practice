@@ -1,0 +1,15 @@
+# Postman collections (local only, not for git)
+postman/
+
+# macOS junk
+.DS_Store
+
+# Advanced Analytics prototype/review pages (local only, not for git)
+b2b-app/public/advanced-analytics-channel-prototype.html
+b2b-app/public/analytics-final.html
+b2b-app/public/analytics-review-empty.html
+b2b-app/public/analytics-review-full.html
+b2b-app/public/analytics-review-partial.html
+b2b-app/public/analytics-review.css
+b2b-app/public/analytics-review.js
+

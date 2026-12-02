@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Frontend ↔ Backend Connection</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f172a; color: #e2e8f0; padding: 30px; }
+  h1 { font-size: 20px; color: #7dd3fc; }
+  .row { display: flex; gap: 30px; align-items: flex-start; margin-top: 20px; }
+  .box { background: #1e293b; border: 2px solid #334155; border-radius: 10px; padding: 16px; width: 340px; }
+  .box h2 { margin: 0 0 8px; font-size: 15px; color: #fbbf24; }
+  .box.frontend { border-color: #22d3ee; }
+  .box.backend { border-color: #34d399; }
+  .file { font-family: Consolas, monospace; background: #0b1220; border-radius: 6px; padding: 8px 10px; margin: 6px 0; font-size: 12.5px; color: #a5f3fc; }
+  .file b { color: #fda4af; }
+  .arrow { text-align: center; font-size: 26px; color: #94a3b8; margin: 8px 0; }
+  .flow { margin: 30px 0; padding: 16px; background: #132033; border-radius: 10px; font-family: Consolas, monospace; font-size: 13.5px; line-height: 2; }
+  .hl { color: #fde68a; } .gr { color: #6ee7b7; } .pk { color: #f9a8d4; }
+  .note { margin-top: 18px; font-size: 13px; color: #94a3b8; }
+  code { color: #7dd3fc; }
+</style>
+</head>
+<body>
+<h1>Grovit Project — Frontend ↔ Backend Connection (3 jagah)</h1>
+
+<div class="flow">
+  Browser → <span class="hl">localhost:5173/api/auth/login</span> &nbsp;→&nbsp; Vite Proxy &nbsp;→&nbsp; <span class="gr">localhost:4000/api/auth/login</span> → Backend ✅
+</div>
+
+<div class="row">
+  <div class="box frontend">
+    <h2>① .env.local — CONNECTION KA SOURCE</h2>
+    <p style="font-size:13px">Backend ka address yahan likha hai:</p>
+    <div class="file">b2b-app/<b>.env.local</b><br>
+      VITE_B2B_API_URL=<b>http://localhost:4000/api</b>
+    </div>
+    <p style="font-size:13px">Sirf ye 1 line badlo → backend badal jayega (local ya live).</p>
+  </div>
+
+  <div class="box">
+    <h2>② vite.config.js — PROXY (bridge)</h2>
+    <p style="font-size:13px">Ye file .env ka URL padh kar proxy banati hai:</p>
+    <div class="file">proxy: {<br>
+      &nbsp;&nbsp;'/api': { target: <b>VITE_B2B_API_URL</b> }<br>
+      }
+    </div>
+    <p style="font-size:13px">Matlab: <code>/api</code> se shuru hone wali har request → localhost:4000</p>
+  </div>
+
+  <div class="box backend">
+    <h2>③ Backend — REQUEST RECEIVE karta hai</h2>
+    <div class="file">src/<b>server.js</b><br>
+      httpServer.listen(<b>4000</b>)
+    </div>
+    <div class="file">src/<b>app.js</b><br>
+      app.use(<b>'/api'</b>, routes)
+    </div>
+    <div class="file">src/config/<b>apiEndpoints.js</b> (frontend)<br>
+      getB2bApiBaseUrl() → '<b>/api</b>' (dev mein)
+    </div>
+  </div>
+</div>
+
+<div class="note">
+  Yaad rakhne wali baat: <b style="color:#fda4af">Terminals connect nahi hote</b> — wo sirf dono servers ko chalu rakhte hain.
+  Connection sirf code mein hai: <code>.env.local → vite.config.js proxy → localhost:4000</code>
+</div>
+</body>
+</html>
